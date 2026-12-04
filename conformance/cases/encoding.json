@@ -218,6 +218,9 @@
       "id": "euc-kr",
       "text": "안녕",
       "encoding": "EUC-KR"
-    }
+    },
+    {"id": "euc-kr-extension", "text": "갂", "encoding": "EUC-KR", "error": true},
+    {"id": "windows-1252-control", "text": "", "encoding": "WINDOWS-1252", "error": true},
+    {"id": "big5-label", "text": "漢", "encoding": "BIG5"}
   ]
 }
