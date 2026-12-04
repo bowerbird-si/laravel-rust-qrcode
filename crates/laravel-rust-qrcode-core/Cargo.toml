@@ -10,7 +10,7 @@ authors.workspace = true
 description = "Rust port of simplesoftwareio/simple-qrcode for SVG, PNG and EPS. Community package, not affiliated with Laravel."
 readme = "README.md"
 documentation = "https://docs.rs/laravel-rust-qrcode-core"
-keywords = ["qrcode", "qr", "laravel"]
+keywords = ["qrcode", "qr", "laravel", "simple-qrcode", "simplesoftwareio"]
 categories = ["encoding", "multimedia::images"]
 include = ["src/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
 
