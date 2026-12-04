@@ -1,46 +1,92 @@
 <?php
 
-// Runs every case in ../cases through simplesoftwareio/simple-qrcode and writes ../fixtures/<group>.json with a
-// provenance header. Replace the dispatch with the package's calls.
-
 declare(strict_types=1);
 
-require __DIR__ . '/vendor/autoload.php';
+use BaconQrCode\Common\CharacterSetEci;
+use BaconQrCode\Common\ErrorCorrectionLevel;
+use BaconQrCode\Encoder\Encoder;
+use Composer\InstalledVersions;
+use SimpleSoftwareIO\QrCode\Generator;
 
-$casesDir = dirname(__DIR__) . '/cases';
-$outDir = dirname(__DIR__) . '/fixtures';
-@mkdir($outDir, 0o755, true);
+require __DIR__.'/vendor/autoload.php';
 
-$installed = json_decode((string) file_get_contents(__DIR__ . '/vendor/composer/installed.json'), true);
-$versions = [];
-foreach ($installed['packages'] ?? $installed as $package) {
-    $versions[$package['name']] = $package['version'];
-}
-ksort($versions);
+setlocale(LC_ALL, 'C');
+date_default_timezone_set('UTC');
 
-foreach (glob($casesDir . '/*.json') ?: [] as $file) {
-    $group = basename($file, '.json');
-    $cases = json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
-    $out = [];
-    foreach ($cases['cases'] as $case) {
-        $out[] = ['id' => $case['id'], 'out' => dispatch($case)];
-    }
-    $fixture = [
-        'generated_by' => [
-            'generator' => 'conformance/php/generate.php',
-            'php' => PHP_VERSION,
-            'packages' => $versions,
-        ],
-        'group' => $group,
-        'cases' => $out,
-    ];
-    file_put_contents("$outDir/$group.json", json_encode($fixture, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n");
-}
-
-/** @param array<string, mixed> $case */
-function dispatch(array $case): mixed
+function encodingCase(array $case): array
 {
-    return match ($case['fn']) {
-        default => throw new InvalidArgumentException("unknown fn {$case['fn']}"),
+    $source = isset($case['source_b64']) ? base64_decode($case['source_b64'], true) : $case['text'];
+    $label = $case['encoding'] ?? Encoder::DEFAULT_BYTE_MODE_ECODING;
+    $ecc = $case['ecc'] ?? 'L';
+    $input = ['source_b64' => base64_encode($source), 'encoding' => $label, 'ecc' => $ecc];
+
+    try {
+        $generator = (new Generator())->encoding($label)->errorCorrection($ecc);
+        $generator->generate($source);
+        $symbol = Encoder::encode($source, ErrorCorrectionLevel::$ecc(), $label);
+    } catch (Throwable $error) {
+        if (empty($case['error'])) {
+            throw $error;
+        }
+
+        return $input + ['error' => ['class' => get_class($error), 'message' => $error->getMessage()]];
+    }
+
+    if (!empty($case['error'])) {
+        throw new RuntimeException("Expected PHP error for {$case['id']}");
+    }
+
+    $mode = $symbol->getMode()->name();
+    $eci = $mode === 'BYTE' && $label !== Encoder::DEFAULT_BYTE_MODE_ECODING
+        ? CharacterSetEci::getCharacterSetEciByName($label)?->getValue()
+        : null;
+    $segment = match ($mode) {
+        'BYTE' => iconv('UTF-8', $label, $source),
+        'KANJI' => iconv('UTF-8', 'SHIFT-JIS', $source),
+        default => $source,
     };
+    $matrix = $symbol->getMatrix();
+    $modules = [];
+    for ($y = 0; $y < $matrix->getHeight(); ++$y) {
+        $row = '';
+        for ($x = 0; $x < $matrix->getWidth(); ++$x) {
+            $row .= $matrix->get($x, $y);
+        }
+        $modules[] = $row;
+    }
+
+    return $input + [
+        'segment_b64' => base64_encode($segment),
+        'text' => $source,
+        'mode' => strtolower($mode),
+        'eci' => $eci,
+        'version' => $symbol->getVersion()->getVersionNumber(),
+        'mask' => $symbol->getMaskPattern(),
+        'modules' => $modules,
+    ];
 }
+
+$root = dirname(__DIR__);
+$packages = [];
+foreach (InstalledVersions::getInstalledPackages() as $name) {
+    if ($name !== InstalledVersions::getRootPackage()['name']) {
+        $packages[$name] = InstalledVersions::getPrettyVersion($name);
+    }
+}
+ksort($packages);
+$provenance = [
+    'generator' => 'conformance/php/generate.php',
+    'format_version' => 1,
+    'php' => PHP_VERSION,
+    'packages' => $packages,
+    'extensions' => ['iconv' => ICONV_VERSION],
+];
+
+$input = json_decode(file_get_contents("$root/cases/encoding.json"), true, flags: JSON_THROW_ON_ERROR);
+$cases = [];
+foreach ($input['cases'] as $case) {
+    $cases[] = ['id' => $case['id'], 'out' => encodingCase($case)];
+}
+$content = ['generated_by' => $provenance, 'group' => 'encoding', 'cases' => $cases];
+file_put_contents("$root/fixtures/encoding.json",
+    json_encode($content, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)."\n");

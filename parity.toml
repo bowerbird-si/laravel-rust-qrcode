@@ -16,9 +16,11 @@ php = "8.4"
 
 [environment.packages]
 "simplesoftwareio/simple-qrcode" = "4.2.0"
+"bacon/bacon-qr-code" = "2.0.8"
+"dasprid/enum" = "1.0.7"
 
 [regenerate]
-setup = "install-php-extensions @composer >/dev/null"
+setup = "install-php-extensions gd imagick @composer >/dev/null"
 command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
@@ -30,12 +32,260 @@ source = "self"
 level = "partial"
 verified = 2026-12-04
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of simplesoftwareio/simple-qrcode"
+id = "generate"
+upstream = "Generator::generate and Writer defaults"
 status = "planned"
 core = true
+
+[[ability]]
+id = "generate.file"
+upstream = "Generator::generate with filename"
+status = "planned"
+
+[[ability]]
+id = "format.svg"
+upstream = "Generator::format('svg')"
+status = "planned"
+core = true
+
+[[ability]]
+id = "format.png"
+upstream = "Generator::format('png')"
+status = "planned"
+core = true
+
+[[ability]]
+id = "format.eps"
+upstream = "Generator::format('eps')"
+status = "planned"
+
+[[ability]]
+id = "format.invalid"
+upstream = "Generator::format validation"
+status = "planned"
+
+[[ability]]
+id = "size"
+upstream = "Generator::size"
+status = "planned"
+core = true
+
+[[ability]]
+id = "margin"
+upstream = "Generator::margin"
+status = "planned"
+core = true
+
+[[ability]]
+id = "correction"
+upstream = "Generator::errorCorrection"
+status = "planned"
+core = true
+
+[[ability]]
+id = "encoding"
+upstream = "Generator::encoding"
+status = "planned"
+
+[[ability]]
+id = "matrix.auto"
+upstream = "Writer automatic encoding policy"
+status = "planned"
+core = true
+
+[[ability]]
+id = "color.foreground"
+upstream = "Generator::color"
+status = "planned"
+
+[[ability]]
+id = "color.background"
+upstream = "Generator::backgroundColor"
+status = "planned"
+
+[[ability]]
+id = "color.create"
+upstream = "Generator::createColor"
+status = "planned"
+
+[[ability]]
+id = "gradient"
+upstream = "Generator::gradient"
+status = "planned"
+
+[[ability]]
+id = "style"
+upstream = "Generator::style"
+status = "planned"
+
+[[ability]]
+id = "eye"
+upstream = "Generator::eye"
+status = "planned"
+
+[[ability]]
+id = "eye.color"
+upstream = "Generator::eyeColor"
+status = "planned"
+
+[[ability]]
+id = "merge.file"
+upstream = "Generator::merge"
+status = "planned"
+
+[[ability]]
+id = "merge.bytes"
+upstream = "Generator::mergeString"
+status = "planned"
+
+[[ability]]
+id = "merge.format"
+upstream = "Generator PNG-only merge"
+status = "planned"
+
+[[ability]]
+id = "image.decode"
+upstream = "Image::__construct"
+status = "planned"
+
+[[ability]]
+id = "image.width"
+upstream = "Image::getWidth"
+status = "planned"
+
+[[ability]]
+id = "image.height"
+upstream = "Image::getHeight"
+status = "planned"
+
+[[ability]]
+id = "image.get"
+upstream = "Image::getImageResource"
+status = "planned"
+
+[[ability]]
+id = "image.set"
+upstream = "Image::setImageResource"
+status = "planned"
+
+[[ability]]
+id = "image.merge.new"
+upstream = "ImageMerge::__construct"
+status = "planned"
+
+[[ability]]
+id = "image.merge"
+upstream = "ImageMerge::merge"
+status = "planned"
+
+[[ability]]
+id = "renderer.writer"
+upstream = "Generator::getWriter"
+status = "planned"
+
+[[ability]]
+id = "renderer.get"
+upstream = "Generator::getRenderer"
+status = "planned"
+
+[[ability]]
+id = "renderer.style"
+upstream = "Generator::getRendererStyle"
+status = "planned"
+
+[[ability]]
+id = "renderer.format"
+upstream = "Generator::getFormatter"
+status = "planned"
+
+[[ability]]
+id = "renderer.module"
+upstream = "Generator::getModule"
+status = "planned"
+
+[[ability]]
+id = "renderer.eye"
+upstream = "Generator::getEye"
+status = "planned"
+
+[[ability]]
+id = "renderer.fill"
+upstream = "Generator::getFill"
+status = "planned"
+
+[[ability]]
+id = "helper.email"
+upstream = "Generator::email and Email"
+status = "planned"
+
+[[ability]]
+id = "helper.geo"
+upstream = "Generator::geo and Geo"
+status = "planned"
+
+[[ability]]
+id = "helper.phone"
+upstream = "Generator::phoneNumber and PhoneNumber"
+status = "planned"
+
+[[ability]]
+id = "helper.sms"
+upstream = "Generator::SMS and SMS"
+status = "planned"
+
+[[ability]]
+id = "helper.wifi"
+upstream = "Generator::wiFi and WiFi"
+status = "planned"
+
+[[ability]]
+id = "helper.btc"
+upstream = "Generator::BTC and BTC"
+status = "planned"
+
+[[ability]]
+id = "helper.dispatch"
+upstream = "Generator::__call and DataTypeInterface"
+status = "planned"
+
+[[ability]]
+id = "laravel.provider.register"
+upstream = "QrCodeServiceProvider::register and Composer discovery"
+status = "planned"
+
+[[ability]]
+id = "laravel.provider.provides"
+upstream = "QrCodeServiceProvider::provides"
+status = "planned"
+
+[[ability]]
+id = "laravel.facade"
+upstream = "QrCode facade alias and cache clear"
+status = "planned"
+
+[[ability]]
+id = "laravel.html"
+upstream = "Generator::generate HtmlString and documented Blade use"
+status = "planned"
+core = true
+
+[[ability]]
+id = "laravel.image"
+upstream = "Documented email embed and base64 PNG"
+status = "planned"
+
+[[ability]]
+id = "encoding.shift-jis"
+upstream = "Bacon Shift-JIS dispatch and aliases"
+status = "planned"
+
+[[ability]]
+id = "encoding.invalid"
+upstream = "Unknown and nonexistent encoding labels"
+status = "planned"
+
+[[ability]]
+id = "generate.text"
+upstream = "UTF-8 input to the PHP writer"
+status = "planned"

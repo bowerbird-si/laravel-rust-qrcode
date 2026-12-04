@@ -1,0 +1,223 @@
+{
+  "cases": [
+    {
+      "id": "numeric",
+      "text": "01234567"
+    },
+    {
+      "id": "alphanumeric",
+      "text": "HELLO WORLD"
+    },
+    {
+      "id": "ascii-byte",
+      "text": "Hello world"
+    },
+    {
+      "id": "latin1",
+      "text": "Grüße café"
+    },
+    {
+      "id": "utf8-nul",
+      "text": "déjà\u0000 vu",
+      "encoding": "UTF-8"
+    },
+    {
+      "id": "default-nul",
+      "text": "x\u0000y"
+    },
+    {
+      "id": "higher-version",
+      "text": "abcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd"
+    },
+    {
+      "id": "exact-fit-m",
+      "text": "1111111111111111111111111111111111",
+      "ecc": "M"
+    },
+    {
+      "id": "ecc-q",
+      "text": "HELLO WORLD",
+      "ecc": "Q"
+    },
+    {
+      "id": "ecc-h",
+      "text": "HELLO WORLD",
+      "ecc": "H"
+    },
+    {
+      "id": "empty",
+      "text": "",
+      "error": true
+    },
+    {
+      "id": "unrepresentable",
+      "text": "€",
+      "error": true
+    },
+    {
+      "id": "invalid-source-ff",
+      "source_b64": "/w==",
+      "error": true
+    },
+    {
+      "id": "shift-jis-broken-kanji",
+      "text": "漢字",
+      "encoding": "SHIFT-JIS",
+      "error": true
+    },
+    {
+      "id": "shift-jis-broken-ascii-even",
+      "text": "AB",
+      "encoding": "SHIFT-JIS",
+      "error": true
+    },
+    {
+      "id": "shift-jis-broken-mixed-even",
+      "text": "AB日",
+      "encoding": "SHIFT-JIS",
+      "error": true
+    },
+    {
+      "id": "shift-jis-mixed",
+      "text": "A日",
+      "encoding": "SHIFT-JIS"
+    },
+    {
+      "id": "shift-jis-underscore-kanji",
+      "text": "日本",
+      "encoding": "SHIFT_JIS"
+    },
+    {
+      "id": "iso8859-12-numeric",
+      "text": "42",
+      "encoding": "ISO-8859-12"
+    },
+    {
+      "id": "iso8859-12-byte",
+      "text": "x",
+      "encoding": "ISO-8859-12",
+      "error": true
+    },
+    {
+      "id": "unknown-encoding-byte",
+      "text": "x",
+      "encoding": "DOES-NOT-EXIST",
+      "error": true
+    },
+    {
+      "id": "too-long",
+      "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "error": true
+    },
+    {
+      "id": "iso-8859-2",
+      "text": "Zażółć",
+      "encoding": "ISO-8859-2"
+    },
+    {
+      "id": "iso-8859-3",
+      "text": "Ħażin",
+      "encoding": "ISO-8859-3"
+    },
+    {
+      "id": "iso-8859-4",
+      "text": "Ēna",
+      "encoding": "ISO-8859-4"
+    },
+    {
+      "id": "iso-8859-5",
+      "text": "Привет",
+      "encoding": "ISO-8859-5"
+    },
+    {
+      "id": "iso-8859-6",
+      "text": "مرحبا",
+      "encoding": "ISO-8859-6"
+    },
+    {
+      "id": "iso-8859-7",
+      "text": "γειά",
+      "encoding": "ISO-8859-7"
+    },
+    {
+      "id": "iso-8859-8",
+      "text": "שלום",
+      "encoding": "ISO-8859-8"
+    },
+    {
+      "id": "iso-8859-9",
+      "text": "İyi",
+      "encoding": "ISO-8859-9"
+    },
+    {
+      "id": "iso-8859-10",
+      "text": "Ŧana",
+      "encoding": "ISO-8859-10"
+    },
+    {
+      "id": "iso-8859-11",
+      "text": "ภาษา",
+      "encoding": "ISO-8859-11"
+    },
+    {
+      "id": "iso-8859-13",
+      "text": "Žąsis",
+      "encoding": "ISO-8859-13"
+    },
+    {
+      "id": "iso-8859-14",
+      "text": "ŵyl",
+      "encoding": "ISO-8859-14"
+    },
+    {
+      "id": "iso-8859-15",
+      "text": "Prix €",
+      "encoding": "ISO-8859-15"
+    },
+    {
+      "id": "iso-8859-16",
+      "text": "Țară",
+      "encoding": "ISO-8859-16"
+    },
+    {
+      "id": "windows-1250",
+      "text": "Zażółć",
+      "encoding": "WINDOWS-1250"
+    },
+    {
+      "id": "windows-1251",
+      "text": "Привет",
+      "encoding": "WINDOWS-1251"
+    },
+    {
+      "id": "windows-1252",
+      "text": "Prix €",
+      "encoding": "WINDOWS-1252"
+    },
+    {
+      "id": "windows-1256",
+      "text": "مرحبا",
+      "encoding": "WINDOWS-1256"
+    },
+    {
+      "id": "utf-16be",
+      "text": "😀",
+      "encoding": "UTF-16BE"
+    },
+    {
+      "id": "ascii",
+      "text": "Hello",
+      "encoding": "ASCII"
+    },
+    {
+      "id": "gbk",
+      "text": "你好",
+      "encoding": "GBK"
+    },
+    {
+      "id": "euc-kr",
+      "text": "안녕",
+      "encoding": "EUC-KR"
+    }
+  ]
+}
