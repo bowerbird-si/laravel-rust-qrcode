@@ -171,7 +171,6 @@ impl Generator {
 }
 
 /// Wraps a rendered image in a Laravel response with its content type.
-#[must_use]
 pub fn image_response(image: RenderedCode) -> Response {
     let content_type = image.content_type();
     image.into_bytes().with_header("content-type", content_type)

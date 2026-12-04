@@ -3,7 +3,7 @@
 use laravel::{Application, container::Inject, http::Response, testing::MakesHttpRequests};
 use laravel_rust_qrcode::{Format, Generator, QrCodeFactory, QrCodeServiceProvider};
 
-async fn image(Inject(factory): Inject<QrCodeFactory>) -> laravel::Result<Response> {
+async fn image(factory: Inject<QrCodeFactory>) -> laravel::Result<Response> {
     Ok(factory
         .builder()
         .format(Format::Png)
