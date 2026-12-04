@@ -151,7 +151,13 @@ function renderCase(array $case): array
         }
     }
 
-    return ['input' => $input, 'width' => $size[0], 'height' => $size[1], 'samples_gd' => $samples];
+    $result = ['input' => $input, 'width' => $size[0], 'height' => $size[1], 'samples_gd' => $samples];
+    if ($case['id'] === 'eps-alpha-red') {
+        preg_match_all('/([0-9. ]+) (cmyk|rgb) f/', $bytes, $paints);
+        $result['paint_ops'] = array_map('trim', $paints[0]);
+    }
+
+    return $result;
 }
 
 $root = dirname(__DIR__);

@@ -195,6 +195,10 @@
         "invalid"
       ],
       "error": true
-    }
+    },
+    {"id": "email-local-domain", "helper": "email", "args": ["a@localhost"], "error": true},
+    {"id": "email-display-name", "helper": "email", "args": ["Display <a@example.test>"], "error": true},
+    {"id": "email-unicode-address", "helper": "email", "args": ["é@example.test"], "error": true},
+    {"id": "email-reserved-recipient", "helper": "email", "args": ["a?b@example.test"]}
   ]
 }
