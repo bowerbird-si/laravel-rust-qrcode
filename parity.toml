@@ -106,7 +106,7 @@ id = "matrix.auto"
 upstream = "Writer automatic encoding policy"
 status = "diverged"
 core = true
-reason = "The Rust encoder can choose a smaller fitting version or a different standard mask. Controlled version and mask reproduce the PHP modules for matching modes and ECI, and an independent decoder recovers the same bytes."
+reason = "The Rust encoder can choose a smaller fitting version or a different standard mask. Controlled version and mask reproduce the PHP modules when the encoded bytes, mode, ECI, and error-correction level match. An independent decoder recovers the same bytes."
 tests = ["crates/laravel-rust-qrcode-core/tests/encoding.rs::matches_php_payloads_and_controlled_matrices"]
 
 [[ability]]

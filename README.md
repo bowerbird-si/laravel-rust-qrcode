@@ -52,7 +52,7 @@ Every ability is listed in [`parity.toml`](parity.toml), with the tests that cov
 ## Differences from PHP
 
 - Automatic encoding can choose a smaller fitting symbol or a different valid mask. Controlled version
-  and mask reproduce the PHP module matrix when the encoded bytes, mode and ECI also match.
+  and mask reproduce the PHP module matrix when the encoded bytes, mode, ECI, and error-correction level also match.
 - Both Shift-JIS spellings use QR Kanji mode where possible and ECI 20 in byte mode.
 - Character sets are limited to the supported names in the guide. PHP may accept additional iconv
   labels or skip conversion for numeric and alphanumeric data. Some code points in EUC-KR and

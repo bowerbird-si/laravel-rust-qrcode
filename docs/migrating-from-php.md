@@ -30,7 +30,7 @@ Find the Rust equivalents of Simple QrCode methods and see where QR encoding, re
 ## Payload and image differences
 
 - Automatic QR encoding can choose a smaller fitting version or a different valid mask. Controlled
-  encoding reproduces PHP modules for matching encoded bytes, data mode, and ECI.
+  encoding reproduces PHP modules when the encoded bytes, data mode, ECI, and error-correction level match.
 - The generator accepts ISO-8859-1 by default. Templates use UTF-8. Both Shift-JIS spellings use Kanji
   mode for eligible text and ECI 20 in byte mode. Unsupported encoding labels fail during parsing.
   EUC-KR and Windows-1252 conversions can accept code points that PHP's iconv rejects.
