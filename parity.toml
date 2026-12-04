@@ -25,11 +25,11 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 74
+count = 83
 source = "self"
 
 [parity]
-level = "partial"
+level = "core"
 verified = 2026-12-04
 
 [[ability]]
@@ -97,7 +97,8 @@ tests = ["crates/laravel-rust-qrcode-core/tests/encoding.rs::parses_correction_l
 [[ability]]
 id = "encoding"
 upstream = "Generator::encoding"
-status = "covered"
+status = "diverged"
+reason = "Rust supports the listed character sets except nonexistent ISO-8859-12. Its converters follow Unicode mappings that can accept extensions PHP iconv rejects, such as EUC-KR extensions and Windows-1252 C1 controls. The parser also rejects labels outside the listed set, including BIG5."
 tests = ["crates/laravel-rust-qrcode-core/tests/encoding.rs::matches_php_payloads_and_controlled_matrices"]
 
 [[ability]]
@@ -111,13 +112,15 @@ tests = ["crates/laravel-rust-qrcode-core/tests/encoding.rs::matches_php_payload
 [[ability]]
 id = "color.foreground"
 upstream = "Generator::color"
-status = "covered"
+status = "diverged"
+reason = "SVG and PNG support alpha. EPS composites partial alpha onto white. PHP can instead discard alpha or fail while converting an alpha-wrapped black to CMYK."
 tests = ["crates/laravel-rust-qrcode-core/tests/rendering.rs::matches_php_dimensions_and_solid_colors"]
 
 [[ability]]
 id = "color.background"
 upstream = "Generator::backgroundColor"
-status = "covered"
+status = "diverged"
+reason = "SVG and PNG support alpha. EPS composites partial alpha onto white. PHP can instead discard alpha or fail while converting an alpha-wrapped black to CMYK."
 tests = ["crates/laravel-rust-qrcode-core/tests/rendering.rs::matches_php_dimensions_and_solid_colors"]
 
 [[ability]]
@@ -239,7 +242,8 @@ status = "planned"
 [[ability]]
 id = "helper.email"
 upstream = "Generator::email and Email"
-status = "covered"
+status = "diverged"
+reason = "Recipients must be ASCII mailboxes with a dotted domain. Reserved characters in the address are percent-encoded instead of being copied into the URI."
 tests = ["crates/laravel-rust-qrcode-core/tests/payloads.rs::matches_php_helpers_and_documented_differences"]
 
 [[ability]]

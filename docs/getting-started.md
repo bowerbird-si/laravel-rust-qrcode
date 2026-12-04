@@ -77,6 +77,10 @@ Use `.encoding(Encoding::Utf8)` when the text cannot be represented in ISO-8859-
 `generate_bytes(&[u8])` encodes opaque bytes. For a fixed QR version or mask, give the generator an
 explicit encoder, for example `Generator::new().with_encoder(Encoder::new().version(5).mask(2))`.
 
+Supported text encodings are UTF-8, UTF-16BE, ASCII, ISO-8859-1 through ISO-8859-11, ISO-8859-13
+through ISO-8859-16, Shift-JIS, Windows-1250, Windows-1251, Windows-1252, Windows-1256, GBK, and EUC-KR.
+The parser accepts `SHIFT-JIS`, `SHIFT_JIS`, `ASCII`, and `US-ASCII` case insensitively.
+
 | Setting | Range |
 | --- | --- |
 | Canvas edge | 1 through 4096 pixels or PostScript points |

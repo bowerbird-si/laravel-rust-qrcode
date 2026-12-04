@@ -28,13 +28,20 @@ impl std::error::Error for PayloadError {}
 
 /// Creates the email text used by PHP's `Generator::email`.
 ///
-/// The recipient can be omitted. Query values follow PHP's form encoding.
+/// The optional recipient must be an ASCII mailbox with a dotted domain. Reserved
+/// characters in the address are percent-encoded. Query values follow PHP's form encoding.
 pub fn email(to: Option<&str>, subject: Option<&str>, body: Option<&str>) -> Result<String, PayloadError> {
-    let to = match to {
-        Some(address) if !email_address::EmailAddress::is_valid(address) => return Err(PayloadError::Email),
-        supplied => supplied.unwrap_or_default(),
-    };
-    let mut payload = format!("mailto:{to}");
+    let mut payload = String::from("mailto:");
+    if let Some(address) = to {
+        let options = email_address::Options::default()
+            .with_required_tld()
+            .without_display_text()
+            .without_domain_literal();
+        if !address.is_ascii() || email_address::EmailAddress::parse_with_options(address, options).is_err() {
+            return Err(PayloadError::Email);
+        }
+        append_uri_component(&mut payload, address, UrlEncoding::Mailbox);
+    }
     append_query(
         &mut payload,
         [("subject", subject), ("body", body)],
@@ -60,6 +67,7 @@ pub fn phone_number(number: &str) -> String {
 /// Creates an SMS URI, corresponding to PHP's `Generator::SMS`.
 ///
 /// The body uses an escaped query parameter so reserved characters remain in the message.
+/// Validate destination numbers before passing untrusted values.
 #[must_use]
 pub fn sms(number: Option<&str>, body: Option<&str>) -> String {
     let mut payload = format!("sms:{}", number.unwrap_or_default());
@@ -80,12 +88,23 @@ pub enum WifiSecurity {
 }
 
 /// Wi-Fi settings, corresponding to the arguments of PHP's `Generator::wiFi`.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy)]
 pub struct Wifi<'a> {
     ssid: &'a str,
     security: Option<WifiSecurity>,
     password: Option<&'a str>,
     hidden: Option<bool>,
+}
+
+impl fmt::Debug for Wifi<'_> {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("Wifi")
+            .field("ssid", &self.ssid)
+            .field("security", &self.security)
+            .field("hidden", &self.hidden)
+            .finish_non_exhaustive()
+    }
 }
 
 impl<'a> Wifi<'a> {
@@ -174,7 +193,8 @@ pub struct BitcoinOptions<'a> {
 
 /// Creates a Bitcoin URI, equivalent to PHP's `Generator::BTC`.
 ///
-/// Use a decimal string to preserve the amount exactly.
+/// Use a decimal string to preserve the amount exactly. The address is inserted
+/// verbatim, so validate untrusted addresses before use.
 pub fn btc(address: &str, options: BitcoinOptions<'_>) -> Result<String, PayloadError> {
     if let Some(amount) = options.amount {
         let (whole, fractional) = amount
@@ -203,6 +223,7 @@ pub fn btc(address: &str, options: BitcoinOptions<'_>) -> Result<String, Payload
 enum UrlEncoding {
     Form,
     Percent,
+    Mailbox,
 }
 
 fn append_query<'a>(
@@ -217,17 +238,20 @@ fn append_query<'a>(
             delimiter = '&';
             output.push_str(name);
             output.push('=');
-            for byte in value.bytes() {
-                match byte {
-                    b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'.' | b'_' => {
-                        output.push(char::from(byte))
-                    }
-                    b'~' if matches!(encoding, UrlEncoding::Percent) => output.push('~'),
-                    b' ' if matches!(encoding, UrlEncoding::Form) => output.push('+'),
-                    _ => {
-                        let _ = write!(output, "%{byte:02X}");
-                    }
-                }
+            append_uri_component(output, value, encoding);
+        }
+    }
+}
+
+fn append_uri_component(output: &mut String, value: &str, encoding: UrlEncoding) {
+    for byte in value.bytes() {
+        match byte {
+            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'.' | b'_' => output.push(char::from(byte)),
+            b'~' if !matches!(encoding, UrlEncoding::Form) => output.push('~'),
+            b'@' | b'+' if matches!(encoding, UrlEncoding::Mailbox) => output.push(char::from(byte)),
+            b' ' if matches!(encoding, UrlEncoding::Form) => output.push('+'),
+            _ => {
+                let _ = write!(output, "%{byte:02X}");
             }
         }
     }

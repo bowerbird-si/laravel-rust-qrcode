@@ -298,6 +298,56 @@
                     "message": "Invalid email provided"
                 }
             }
+        },
+        {
+            "id": "email-local-domain",
+            "out": {
+                "helper": "email",
+                "args": [
+                    "a@localhost"
+                ],
+                "error": {
+                    "class": "BaconQrCode\\Exception\\InvalidArgumentException",
+                    "message": "Invalid email provided"
+                }
+            }
+        },
+        {
+            "id": "email-display-name",
+            "out": {
+                "helper": "email",
+                "args": [
+                    "Display <a@example.test>"
+                ],
+                "error": {
+                    "class": "BaconQrCode\\Exception\\InvalidArgumentException",
+                    "message": "Invalid email provided"
+                }
+            }
+        },
+        {
+            "id": "email-unicode-address",
+            "out": {
+                "helper": "email",
+                "args": [
+                    "é@example.test"
+                ],
+                "error": {
+                    "class": "BaconQrCode\\Exception\\InvalidArgumentException",
+                    "message": "Invalid email provided"
+                }
+            }
+        },
+        {
+            "id": "email-reserved-recipient",
+            "out": {
+                "helper": "email",
+                "args": [
+                    "a?b@example.test"
+                ],
+                "payload": "mailto:a?b@example.test",
+                "payload_b64": "bWFpbHRvOmE/YkBleGFtcGxlLnRlc3Q="
+            }
         }
     ]
 }

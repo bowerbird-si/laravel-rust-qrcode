@@ -22,7 +22,15 @@ struct Output {
     width: Option<u32>,
     height: Option<u32>,
     #[serde(default)]
+    paint_ops: Vec<String>,
+    error: Option<PhpError>,
+    #[serde(default)]
     samples_gd: Vec<(u32, u32, [u32; 4])>,
+}
+
+#[derive(Deserialize)]
+struct PhpError {
+    class: String,
 }
 
 #[derive(Deserialize)]
@@ -69,6 +77,17 @@ fn matches_php_dimensions_and_solid_colors() {
         let image = renderer
             .render(&symbol)
             .unwrap_or_else(|error| panic!("{id}: {error}"));
+        if id == "eps-alpha-black" {
+            assert_eq!(out.error.unwrap().class, "DivisionByZeroError", "{id}");
+            let eps = std::str::from_utf8(image.as_bytes()).unwrap();
+            assert!(eps.contains("0.498039 0.498039 0.498039 setrgbcolor"), "{id}");
+            continue;
+        }
+        if id == "eps-alpha-red" {
+            assert!(out.paint_ops.iter().any(|op| op == "0 1 1 0 cmyk f"), "{id}");
+            let eps = std::str::from_utf8(image.as_bytes()).unwrap();
+            assert!(eps.contains("1.000000 0.498039 0.498039 setrgbcolor"), "{id}");
+        }
         let width = out.width.unwrap();
         let height = out.height.unwrap();
         assert_eq!(image.content_type(), format.content_type(), "{id}");
@@ -209,6 +228,10 @@ fn bounds_canvas_and_writes_images_to_local_paths() {
     let symbol = QrCode::encode("HELLO").unwrap();
     assert!(matches!(
         Renderer::new().size(0).render(&symbol),
+        Err(RenderError::Dimensions)
+    ));
+    assert!(matches!(
+        Renderer::new().size(4097).render(&symbol),
         Err(RenderError::Dimensions)
     ));
     assert!(matches!(

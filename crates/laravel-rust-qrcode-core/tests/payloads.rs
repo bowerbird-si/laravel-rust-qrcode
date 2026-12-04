@@ -44,7 +44,8 @@ fn matches_php_helpers_and_documented_differences() {
             "wifi-delimiter-in-ssid" => "WIFI:S:a\\;P\\:b;;",
             "wifi-distinct-fields" => "WIFI:S:a;P:b;;",
             "wifi-reserved" => r#"WIFI:S:a\,b\:c\;d\"e\\f;P:p\;\:\\q;;"#,
-            "email-invalid" => {
+            "email-reserved-recipient" => "mailto:a%3Fb@example.test",
+            "email-invalid" | "email-local-domain" | "email-display-name" | "email-unicode-address" => {
                 assert!(out.payload.is_none(), "{id}");
                 assert_eq!(email(text(0), text(1), text(2)), Err(PayloadError::Email), "{id}");
                 continue;
@@ -113,4 +114,11 @@ fn rejects_invalid_coordinates_and_amounts() {
     let mut options = BitcoinOptions::default();
     options.amount = Some("1e3");
     assert_eq!(btc("addr", options), Err(PayloadError::BitcoinAmount));
+}
+
+#[test]
+fn wifi_debug_does_not_expose_password() {
+    let wifi = Wifi::new("network").security(WifiSecurity::Wpa, Some("secret-example"));
+    assert!(!format!("{wifi:?}").contains("secret-example"));
+    assert!(wifi.payload().contains("P:secret-example;"));
 }

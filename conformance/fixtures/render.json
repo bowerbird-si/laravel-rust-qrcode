@@ -349,6 +349,47 @@
                     "message": "$format must be svg, eps, or png. jpeg is not a valid."
                 }
             }
+        },
+        {
+            "id": "eps-alpha-red",
+            "out": {
+                "input": {
+                    "format": "eps",
+                    "text": "HELLO",
+                    "foreground": [
+                        255,
+                        0,
+                        0,
+                        50
+                    ]
+                },
+                "width": 100,
+                "height": 100,
+                "samples_gd": [],
+                "paint_ops": [
+                    "1 1 1 rgb f",
+                    "0 1 1 0 cmyk f"
+                ]
+            }
+        },
+        {
+            "id": "eps-alpha-black",
+            "out": {
+                "input": {
+                    "format": "eps",
+                    "text": "HELLO",
+                    "foreground": [
+                        0,
+                        0,
+                        0,
+                        50
+                    ]
+                },
+                "error": {
+                    "class": "DivisionByZeroError",
+                    "message": "Division by zero"
+                }
+            }
         }
     ]
 }

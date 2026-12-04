@@ -85,6 +85,13 @@ fn matches_php_payloads_and_controlled_matrices() {
                 assert!(error.message.contains("Could not encode"), "{id}");
                 continue;
             }
+            (_, Err(EncodingError::Unsupported(_))) if id == "big5-label" => {
+                let Outcome::Encoded { mode, .. } = out.outcome else {
+                    panic!("{id}: PHP should encode BIG5")
+                };
+                assert_eq!(mode, "byte", "{id}");
+                continue;
+            }
             (_, Err(EncodingError::Unsupported(_)))
                 if matches!(
                     id.as_str(),
@@ -163,6 +170,15 @@ fn matches_php_payloads_and_controlled_matrices() {
             }
             Outcome::Failed { error } => match id.as_str() {
                 "empty" => assert_eq!(native.unwrap_err(), EncodeError::Empty, "{id}"),
+                "euc-kr-extension" | "windows-1252-control" => {
+                    assert!(error.message.contains("Could not encode"), "{id}");
+                    let expected: &[u8] = if id == "euc-kr-extension" {
+                        &[0x81, 0x41]
+                    } else {
+                        &[0x81]
+                    };
+                    assert_eq!(decode(&native.unwrap(), &id), expected, "{id}");
+                }
                 "unrepresentable" => {
                     assert!(
                         matches!(

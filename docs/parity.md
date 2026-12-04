@@ -7,7 +7,7 @@ and BaconQrCode 2.0.8. The PHP generator runs in a pinned image and records the 
 its fixtures. Rust and Go use the same PHP fixtures.
 
 Encoding tests check the decoded bytes and mode, correction level, ECI, version, and mask. Where the
-mode and ECI agree, tests force PHP's version and mask and compare every module. Renderer tests
+encoded bytes, mode and ECI agree, tests force PHP's version and mask and compare every module. Renderer tests
 check dimensions, module placement, colors, and alpha. Image serialization and anti-aliasing can
 differ between implementations.
 

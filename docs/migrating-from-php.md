@@ -23,20 +23,23 @@ Find the Rust equivalents of Simple QrCode methods and see where QR encoding, re
 | `wiFi($options)` | Use `payload::Wifi::new(ssid).security(WifiSecurity::Wpa, Some(password)).payload()`. |
 | `BTC($address, $amount, $options)` | Set a decimal string in a default `payload::BitcoinOptions` and call `payload::btc(address, options)?`. |
 | Custom `DataTypeInterface` | Pass the payload string to `generate`. |
-| `getWriter()`, `getRendererStyle()`, `getFormatter()`, `getFill()` | Configure typed `Encoder` and `Renderer` values and use `with_encoder` and `with_renderer`. |
-| `style()`, `eye()`, `eyeColor()`, `gradient()`, `getModule()`, `getEye()` | Planned. |
+| `getWriter()`, `getRenderer()`, `getFormatter()` | Configure typed `Encoder` and `Renderer` values and use `with_encoder` and `with_renderer`. |
+| `style()`, `eye()`, `eyeColor()`, `gradient()`, `getModule()`, `getEye()`, `getRendererStyle()`, `getFill()` | Planned. |
 | `merge()`, `mergeString()`, standalone `Image` and `ImageMerge` | Planned. |
 
 ## Payload and image differences
 
 - Automatic QR encoding can choose a smaller fitting version or a different valid mask. Controlled
-  encoding reproduces PHP modules for matching data mode and ECI.
+  encoding reproduces PHP modules for matching encoded bytes, data mode, and ECI.
 - The generator accepts ISO-8859-1 by default. Templates use UTF-8. Both Shift-JIS spellings use Kanji
   mode for eligible text and ECI 20 in byte mode. Unsupported encoding labels fail during parsing.
+  EUC-KR and Windows-1252 conversions can accept code points that PHP's iconv rejects.
 - Size and margin are bounded. PNG needs at least one pixel per module. Colors take alpha as a byte
   and EPS composites partial alpha onto white.
-- Geo coordinates must be finite and in range. SMS makes the body a percent-encoded query parameter.
+- Email accepts ASCII mailboxes with a dotted domain and percent-encodes reserved characters
+  in recipients. Geo coordinates must be finite and in range. SMS makes the body a percent-encoded query parameter.
   Wi-Fi escapes delimiter characters, uses explicit hidden flags, and ends with two semicolons.
-  Bitcoin amounts use decimal strings and the helper omits an empty query.
+  Bitcoin amounts use decimal strings and the helper omits an empty query. Validate untrusted SMS
+  destinations or Bitcoin addresses before passing them to the helpers.
 - Each builder uses independent options. Rendered binary output has bytes and a MIME type. Template
   functions handle inline SVG and PNG data URIs.
