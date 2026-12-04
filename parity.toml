@@ -80,19 +80,23 @@ core = true
 [[ability]]
 id = "correction"
 upstream = "Generator::errorCorrection"
-status = "planned"
+status = "covered"
 core = true
+tests = ["crates/laravel-rust-qrcode-core/tests/encoding.rs::parses_correction_labels", "crates/laravel-rust-qrcode-core/tests/encoding.rs::matches_php_payloads_and_controlled_matrices"]
 
 [[ability]]
 id = "encoding"
 upstream = "Generator::encoding"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-qrcode-core/tests/encoding.rs::matches_php_payloads_and_controlled_matrices"]
 
 [[ability]]
 id = "matrix.auto"
 upstream = "Writer automatic encoding policy"
-status = "planned"
+status = "diverged"
 core = true
+reason = "The Rust encoder can choose a smaller fitting version or a different standard mask. Controlled version and mask reproduce the PHP modules for matching modes and ECI, and an independent decoder recovers the same bytes."
+tests = ["crates/laravel-rust-qrcode-core/tests/encoding.rs::matches_php_payloads_and_controlled_matrices"]
 
 [[ability]]
 id = "color.foreground"
@@ -278,14 +282,20 @@ status = "planned"
 [[ability]]
 id = "encoding.shift-jis"
 upstream = "Bacon Shift-JIS dispatch and aliases"
-status = "planned"
+status = "diverged"
+reason = "Both Shift-JIS spellings select the same policy. Eligible text uses Kanji mode and other text carries ECI 20 in byte mode, fixing Bacon 2.0.8 mode detection and missing ECI."
+tests = ["crates/laravel-rust-qrcode-core/tests/encoding.rs::matches_php_payloads_and_controlled_matrices"]
 
 [[ability]]
 id = "encoding.invalid"
 upstream = "Unknown and nonexistent encoding labels"
-status = "planned"
+status = "diverged"
+reason = "The typed parser rejects unavailable character sets up front, including ISO-8859-12. PHP can accept these names with numeric or alphanumeric data because it bypasses conversion for those modes."
+tests = ["crates/laravel-rust-qrcode-core/tests/encoding.rs::matches_php_payloads_and_controlled_matrices"]
 
 [[ability]]
 id = "generate.text"
 upstream = "UTF-8 input to the PHP writer"
-status = "planned"
+status = "diverged"
+reason = "The text API takes valid UTF-8 by type. The separate binary API encodes opaque bytes without text conversion."
+tests = ["crates/laravel-rust-qrcode-core/tests/encoding.rs::matches_php_payloads_and_controlled_matrices", "crates/laravel-rust-qrcode-core/tests/encoding.rs::scans_native_binary_input"]
