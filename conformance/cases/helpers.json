@@ -1,0 +1,200 @@
+{
+  "cases": [
+    {
+      "id": "btc-full",
+      "helper": "btc",
+      "args": [
+        "addr",
+        0.125,
+        {
+          "label": "A & B",
+          "message": "hi there",
+          "returnAddress": "https://example.test/return?x=1"
+        }
+      ]
+    },
+    {
+      "id": "btc-empty-query",
+      "helper": "btc",
+      "args": [
+        "addr"
+      ]
+    },
+    {
+      "id": "btc-zero",
+      "helper": "btc",
+      "args": [
+        "addr",
+        0
+      ]
+    },
+    {
+      "id": "email-address",
+      "helper": "email",
+      "args": [
+        "person@example.test"
+      ]
+    },
+    {
+      "id": "email-fields",
+      "helper": "email",
+      "args": [
+        "person@example.test",
+        "Hi & there",
+        "First line\nSecond"
+      ]
+    },
+    {
+      "id": "email-no-address",
+      "helper": "email",
+      "args": [
+        null,
+        "Subject"
+      ]
+    },
+    {
+      "id": "email-body-only",
+      "helper": "email",
+      "args": [
+        null,
+        null,
+        "Body"
+      ]
+    },
+    {
+      "id": "geo",
+      "helper": "geo",
+      "args": [
+        37.822214,
+        -122.481769
+      ]
+    },
+    {
+      "id": "geo-small",
+      "helper": "geo",
+      "args": [
+        1e-08,
+        -2e-08
+      ]
+    },
+    {
+      "id": "phone-vanity",
+      "helper": "phone",
+      "args": [
+        "1-800-EXAMPLE"
+      ]
+    },
+    {
+      "id": "sms-number",
+      "helper": "sms",
+      "args": [
+        "+15550100"
+      ]
+    },
+    {
+      "id": "sms-body-only",
+      "helper": "sms",
+      "args": [
+        null,
+        "hello"
+      ]
+    },
+    {
+      "id": "sms-reserved-body",
+      "helper": "sms",
+      "args": [
+        "+15550100",
+        "a+b & c?"
+      ]
+    },
+    {
+      "id": "wifi-open",
+      "helper": "wifi",
+      "args": [
+        {
+          "ssid": "Cafe"
+        }
+      ]
+    },
+    {
+      "id": "wifi-wpa",
+      "helper": "wifi",
+      "args": [
+        {
+          "encryption": "WPA",
+          "ssid": "Cafe",
+          "password": "demo",
+          "hidden": "true"
+        }
+      ]
+    },
+    {
+      "id": "wifi-wep",
+      "helper": "wifi",
+      "args": [
+        {
+          "encryption": "WEP",
+          "ssid": "Cafe",
+          "password": "demo"
+        }
+      ]
+    },
+    {
+      "id": "wifi-hidden-bool",
+      "helper": "wifi",
+      "args": [
+        {
+          "ssid": "Cafe",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "id": "wifi-visible-bool",
+      "helper": "wifi",
+      "args": [
+        {
+          "ssid": "Cafe",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "wifi-delimiter-in-ssid",
+      "helper": "wifi",
+      "args": [
+        {
+          "ssid": "a;P:b"
+        }
+      ]
+    },
+    {
+      "id": "wifi-distinct-fields",
+      "helper": "wifi",
+      "args": [
+        {
+          "ssid": "a",
+          "password": "b"
+        }
+      ]
+    },
+    {
+      "id": "wifi-reserved",
+      "helper": "wifi",
+      "args": [
+        {
+          "ssid": "a,b:c;d\"e\\f",
+          "password": "p;:\\q"
+        }
+      ]
+    },
+    {
+      "id": "email-invalid",
+      "helper": "email",
+      "args": [
+        "invalid"
+      ],
+      "error": true
+    }
+  ]
+}
