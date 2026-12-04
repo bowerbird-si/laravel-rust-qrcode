@@ -2,8 +2,8 @@
 # `kit upgrade` updates [kit]; the rest is yours. Reference: the kit's README.
 
 [kit]
-version = "0.1.1"
-commit = "38eaecb09aa87f0e5e4f616ef1d477c17272f4a5"
+version = "0.1.2"
+commit = "a75f8716233fdece3d24d87ebc2c0e00e4290ffc"
 
 [package]
 name = "laravel-rust-qrcode"
@@ -13,12 +13,13 @@ kind = "port"
 description = "Generate SVG, PNG and EPS QR codes in Laravel for Rust."
 laravel = true
 maintenance = "active"          # active | maintenance | unmaintained
+status = "pre-release"
 security_sensitive = false
 trust_line = false              # the maintainers' decision; shows the trust line in the README
 used_in_bowerbird = false       # true only when Bowerbird runs it
 
 [readme]
-parity_badge = false            # ports: true once the docs site lists the package
+listed = false                 # true once the docs site lists the package
 scorecard_badge = false         # true once an OpenSSF Scorecard report is published
 
 [ci]
