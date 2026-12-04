@@ -1,0 +1,303 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "format_version": 1,
+        "php": "8.4.27",
+        "packages": {
+            "bacon/bacon-qr-code": "2.0.8",
+            "dasprid/enum": "1.0.7",
+            "simplesoftwareio/simple-qrcode": "4.2.0"
+        },
+        "extensions": {
+            "iconv": "2.36"
+        }
+    },
+    "group": "helpers",
+    "cases": [
+        {
+            "id": "btc-full",
+            "out": {
+                "helper": "btc",
+                "args": [
+                    "addr",
+                    0.125,
+                    {
+                        "label": "A & B",
+                        "message": "hi there",
+                        "returnAddress": "https://example.test/return?x=1"
+                    }
+                ],
+                "payload": "bitcoin:addr?amount=0.125&label=A+%26+B&message=hi+there&r=https%3A%2F%2Fexample.test%2Freturn%3Fx%3D1",
+                "payload_b64": "Yml0Y29pbjphZGRyP2Ftb3VudD0wLjEyNSZsYWJlbD1BKyUyNitCJm1lc3NhZ2U9aGkrdGhlcmUmcj1odHRwcyUzQSUyRiUyRmV4YW1wbGUudGVzdCUyRnJldHVybiUzRnglM0Qx"
+            }
+        },
+        {
+            "id": "btc-empty-query",
+            "out": {
+                "helper": "btc",
+                "args": [
+                    "addr"
+                ],
+                "payload": "bitcoin:addr?",
+                "payload_b64": "Yml0Y29pbjphZGRyPw=="
+            }
+        },
+        {
+            "id": "btc-zero",
+            "out": {
+                "helper": "btc",
+                "args": [
+                    "addr",
+                    0
+                ],
+                "payload": "bitcoin:addr?amount=0",
+                "payload_b64": "Yml0Y29pbjphZGRyP2Ftb3VudD0w"
+            }
+        },
+        {
+            "id": "email-address",
+            "out": {
+                "helper": "email",
+                "args": [
+                    "person@example.test"
+                ],
+                "payload": "mailto:person@example.test",
+                "payload_b64": "bWFpbHRvOnBlcnNvbkBleGFtcGxlLnRlc3Q="
+            }
+        },
+        {
+            "id": "email-fields",
+            "out": {
+                "helper": "email",
+                "args": [
+                    "person@example.test",
+                    "Hi & there",
+                    "First line\nSecond"
+                ],
+                "payload": "mailto:person@example.test?subject=Hi+%26+there&body=First+line%0ASecond",
+                "payload_b64": "bWFpbHRvOnBlcnNvbkBleGFtcGxlLnRlc3Q/c3ViamVjdD1IaSslMjYrdGhlcmUmYm9keT1GaXJzdCtsaW5lJTBBU2Vjb25k"
+            }
+        },
+        {
+            "id": "email-no-address",
+            "out": {
+                "helper": "email",
+                "args": [
+                    null,
+                    "Subject"
+                ],
+                "payload": "mailto:?subject=Subject",
+                "payload_b64": "bWFpbHRvOj9zdWJqZWN0PVN1YmplY3Q="
+            }
+        },
+        {
+            "id": "email-body-only",
+            "out": {
+                "helper": "email",
+                "args": [
+                    null,
+                    null,
+                    "Body"
+                ],
+                "payload": "mailto:?body=Body",
+                "payload_b64": "bWFpbHRvOj9ib2R5PUJvZHk="
+            }
+        },
+        {
+            "id": "geo",
+            "out": {
+                "helper": "geo",
+                "args": [
+                    37.822214,
+                    -122.481769
+                ],
+                "payload": "geo:37.822214,-122.481769",
+                "payload_b64": "Z2VvOjM3LjgyMjIxNCwtMTIyLjQ4MTc2OQ=="
+            }
+        },
+        {
+            "id": "geo-small",
+            "out": {
+                "helper": "geo",
+                "args": [
+                    1.0e-8,
+                    -2.0e-8
+                ],
+                "payload": "geo:1.0E-8,-2.0E-8",
+                "payload_b64": "Z2VvOjEuMEUtOCwtMi4wRS04"
+            }
+        },
+        {
+            "id": "phone-vanity",
+            "out": {
+                "helper": "phone",
+                "args": [
+                    "1-800-EXAMPLE"
+                ],
+                "payload": "tel:1-800-EXAMPLE",
+                "payload_b64": "dGVsOjEtODAwLUVYQU1QTEU="
+            }
+        },
+        {
+            "id": "sms-number",
+            "out": {
+                "helper": "sms",
+                "args": [
+                    "+15550100"
+                ],
+                "payload": "sms:+15550100",
+                "payload_b64": "c21zOisxNTU1MDEwMA=="
+            }
+        },
+        {
+            "id": "sms-body-only",
+            "out": {
+                "helper": "sms",
+                "args": [
+                    null,
+                    "hello"
+                ],
+                "payload": "sms:&body=hello",
+                "payload_b64": "c21zOiZib2R5PWhlbGxv"
+            }
+        },
+        {
+            "id": "sms-reserved-body",
+            "out": {
+                "helper": "sms",
+                "args": [
+                    "+15550100",
+                    "a+b & c?"
+                ],
+                "payload": "sms:+15550100&body=a+b & c?",
+                "payload_b64": "c21zOisxNTU1MDEwMCZib2R5PWErYiAmIGM/"
+            }
+        },
+        {
+            "id": "wifi-open",
+            "out": {
+                "helper": "wifi",
+                "args": [
+                    {
+                        "ssid": "Cafe"
+                    }
+                ],
+                "payload": "WIFI:S:Cafe;",
+                "payload_b64": "V0lGSTpTOkNhZmU7"
+            }
+        },
+        {
+            "id": "wifi-wpa",
+            "out": {
+                "helper": "wifi",
+                "args": [
+                    {
+                        "encryption": "WPA",
+                        "ssid": "Cafe",
+                        "password": "demo",
+                        "hidden": "true"
+                    }
+                ],
+                "payload": "WIFI:T:WPA;S:Cafe;P:demo;H:true;",
+                "payload_b64": "V0lGSTpUOldQQTtTOkNhZmU7UDpkZW1vO0g6dHJ1ZTs="
+            }
+        },
+        {
+            "id": "wifi-wep",
+            "out": {
+                "helper": "wifi",
+                "args": [
+                    {
+                        "encryption": "WEP",
+                        "ssid": "Cafe",
+                        "password": "demo"
+                    }
+                ],
+                "payload": "WIFI:T:WEP;S:Cafe;P:demo;",
+                "payload_b64": "V0lGSTpUOldFUDtTOkNhZmU7UDpkZW1vOw=="
+            }
+        },
+        {
+            "id": "wifi-hidden-bool",
+            "out": {
+                "helper": "wifi",
+                "args": [
+                    {
+                        "ssid": "Cafe",
+                        "hidden": true
+                    }
+                ],
+                "payload": "WIFI:S:Cafe;H:1;",
+                "payload_b64": "V0lGSTpTOkNhZmU7SDoxOw=="
+            }
+        },
+        {
+            "id": "wifi-visible-bool",
+            "out": {
+                "helper": "wifi",
+                "args": [
+                    {
+                        "ssid": "Cafe",
+                        "hidden": false
+                    }
+                ],
+                "payload": "WIFI:S:Cafe;H:;",
+                "payload_b64": "V0lGSTpTOkNhZmU7SDo7"
+            }
+        },
+        {
+            "id": "wifi-delimiter-in-ssid",
+            "out": {
+                "helper": "wifi",
+                "args": [
+                    {
+                        "ssid": "a;P:b"
+                    }
+                ],
+                "payload": "WIFI:S:a;P:b;",
+                "payload_b64": "V0lGSTpTOmE7UDpiOw=="
+            }
+        },
+        {
+            "id": "wifi-distinct-fields",
+            "out": {
+                "helper": "wifi",
+                "args": [
+                    {
+                        "ssid": "a",
+                        "password": "b"
+                    }
+                ],
+                "payload": "WIFI:S:a;P:b;",
+                "payload_b64": "V0lGSTpTOmE7UDpiOw=="
+            }
+        },
+        {
+            "id": "wifi-reserved",
+            "out": {
+                "helper": "wifi",
+                "args": [
+                    {
+                        "ssid": "a,b:c;d\"e\\f",
+                        "password": "p;:\\q"
+                    }
+                ],
+                "payload": "WIFI:S:a,b:c;d\"e\\f;P:p;:\\q;",
+                "payload_b64": "V0lGSTpTOmEsYjpjO2QiZVxmO1A6cDs6XHE7"
+            }
+        },
+        {
+            "id": "email-invalid",
+            "out": {
+                "helper": "email",
+                "args": [
+                    "invalid"
+                ],
+                "error": {
+                    "class": "BaconQrCode\\Exception\\InvalidArgumentException",
+                    "message": "Invalid email provided"
+                }
+            }
+        }
+    ]
+}

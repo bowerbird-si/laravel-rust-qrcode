@@ -1,0 +1,354 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "format_version": 1,
+        "php": "8.4.27",
+        "packages": {
+            "bacon/bacon-qr-code": "2.0.8",
+            "dasprid/enum": "1.0.7",
+            "simplesoftwareio/simple-qrcode": "4.2.0"
+        },
+        "extensions": {
+            "iconv": "2.36",
+            "gd": "2.0.35",
+            "imagick": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+        }
+    },
+    "group": "render",
+    "cases": [
+        {
+            "id": "default-svg",
+            "out": {
+                "input": {
+                    "format": "svg",
+                    "text": "HELLO"
+                },
+                "width": 100,
+                "height": 100,
+                "samples_gd": []
+            }
+        },
+        {
+            "id": "sized-svg",
+            "out": {
+                "input": {
+                    "format": "svg",
+                    "text": "HELLO",
+                    "size": 125,
+                    "margin": 2
+                },
+                "width": 125,
+                "height": 125,
+                "samples_gd": []
+            }
+        },
+        {
+            "id": "sized-eps",
+            "out": {
+                "input": {
+                    "format": "eps",
+                    "text": "HELLO",
+                    "size": 125,
+                    "margin": 2
+                },
+                "width": 125,
+                "height": 125,
+                "samples_gd": []
+            }
+        },
+        {
+            "id": "raster-png",
+            "out": {
+                "input": {
+                    "format": "png",
+                    "text": "HELLO",
+                    "size": 125,
+                    "margin": 2,
+                    "samples": [
+                        [
+                            0,
+                            0
+                        ],
+                        [
+                            12,
+                            12
+                        ],
+                        [
+                            17,
+                            47
+                        ],
+                        [
+                            27,
+                            27
+                        ]
+                    ]
+                },
+                "width": 125,
+                "height": 125,
+                "samples_gd": [
+                    [
+                        0,
+                        0,
+                        [
+                            255,
+                            255,
+                            255,
+                            0
+                        ]
+                    ],
+                    [
+                        12,
+                        12,
+                        [
+                            0,
+                            0,
+                            0,
+                            0
+                        ]
+                    ],
+                    [
+                        17,
+                        47,
+                        [
+                            255,
+                            255,
+                            255,
+                            0
+                        ]
+                    ],
+                    [
+                        27,
+                        27,
+                        [
+                            0,
+                            0,
+                            0,
+                            0
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "colored-png",
+            "out": {
+                "input": {
+                    "format": "png",
+                    "text": "HELLO",
+                    "size": 125,
+                    "margin": 2,
+                    "foreground": [
+                        17,
+                        34,
+                        51
+                    ],
+                    "background": [
+                        240,
+                        230,
+                        220
+                    ],
+                    "samples": [
+                        [
+                            0,
+                            0
+                        ],
+                        [
+                            12,
+                            12
+                        ],
+                        [
+                            17,
+                            47
+                        ],
+                        [
+                            27,
+                            27
+                        ]
+                    ]
+                },
+                "width": 125,
+                "height": 125,
+                "samples_gd": [
+                    [
+                        0,
+                        0,
+                        [
+                            240,
+                            230,
+                            220,
+                            0
+                        ]
+                    ],
+                    [
+                        12,
+                        12,
+                        [
+                            17,
+                            34,
+                            51,
+                            0
+                        ]
+                    ],
+                    [
+                        17,
+                        47,
+                        [
+                            240,
+                            230,
+                            220,
+                            0
+                        ]
+                    ],
+                    [
+                        27,
+                        27,
+                        [
+                            17,
+                            34,
+                            51,
+                            0
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "alpha-png",
+            "out": {
+                "input": {
+                    "format": "png",
+                    "text": "HELLO",
+                    "size": 125,
+                    "margin": 2,
+                    "background": [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "foreground": [
+                        0,
+                        0,
+                        0,
+                        50
+                    ],
+                    "samples": [
+                        [
+                            0,
+                            0
+                        ],
+                        [
+                            12,
+                            12
+                        ]
+                    ]
+                },
+                "width": 125,
+                "height": 125,
+                "samples_gd": [
+                    [
+                        0,
+                        0,
+                        [
+                            0,
+                            0,
+                            0,
+                            127
+                        ]
+                    ],
+                    [
+                        12,
+                        12,
+                        [
+                            0,
+                            0,
+                            0,
+                            63
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "eye-color-position",
+            "out": {
+                "input": {
+                    "format": "png",
+                    "text": "HELLO",
+                    "size": 125,
+                    "margin": 2,
+                    "eye_color": [
+                        0,
+                        255,
+                        0,
+                        0,
+                        0,
+                        0,
+                        255
+                    ],
+                    "samples": [
+                        [
+                            12,
+                            12
+                        ],
+                        [
+                            17,
+                            17
+                        ],
+                        [
+                            27,
+                            27
+                        ]
+                    ]
+                },
+                "width": 125,
+                "height": 125,
+                "samples_gd": [
+                    [
+                        12,
+                        12,
+                        [
+                            255,
+                            0,
+                            0,
+                            0
+                        ]
+                    ],
+                    [
+                        17,
+                        17,
+                        [
+                            255,
+                            255,
+                            255,
+                            0
+                        ]
+                    ],
+                    [
+                        27,
+                        27,
+                        [
+                            0,
+                            0,
+                            255,
+                            0
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "invalid-format",
+            "out": {
+                "input": {
+                    "format": "jpeg",
+                    "text": "HELLO"
+                },
+                "error": {
+                    "class": "InvalidArgumentException",
+                    "message": "$format must be svg, eps, or png. jpeg is not a valid."
+                }
+            }
+        }
+    ]
+}
