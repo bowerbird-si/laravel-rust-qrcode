@@ -1,0 +1,33 @@
+tagline = "QR codes for routes, templates, and files."
+lead = "Serve a QR image from a Laravel route, put it in a MiniJinja view, or render it with the standalone Rust core. The encoder and renderers are checked against fixtures produced by Simple QrCode 4.2.0."
+install = "cargo add laravel-rust-qrcode@0.1.0"
+
+[[feature]]
+title = "SVG, PNG, and EPS"
+text = "Set the size, quiet zone, and colors for any of the three formats. PNG works without Imagick. Gradients, module styles, finder options, and logo merges are planned."
+
+[[feature]]
+title = "Laravel routes and views"
+text = "Use `Generator::response` in a route or register the service provider for inline SVG and PNG data URIs in MiniJinja."
+
+[[feature]]
+title = "Payload helpers"
+text = "Build QR payloads for email, geographic coordinates, phone calls, SMS, Wi-Fi, and Bitcoin."
+
+[[example]]
+title = "Generate a PNG"
+text = "Encode a URL and leave a four-module quiet zone for scanning."
+lang = "rust"
+code = """
+use laravel_rust_qrcode::{Format, Generator};
+
+fn main() -> Result<(), laravel_rust_qrcode::Error> {
+    let code = Generator::new()
+        .format(Format::Png)
+        .size(174)
+        .margin(4)
+        .generate("https://example.test/")?;
+    println!("{} ({} bytes)", code.content_type(), code.as_bytes().len());
+    Ok(())
+}
+"""
