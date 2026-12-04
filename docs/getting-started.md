@@ -1,5 +1,7 @@
 # Getting started
 
+Install the Rust QR code package, render a PNG, and register its Laravel route and template helpers.
+
 ```toml
 [dependencies]
 laravel-rust-qrcode = { git = "https://github.com/bowerbird-si/laravel-rust-qrcode" }

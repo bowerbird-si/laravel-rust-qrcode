@@ -1,5 +1,7 @@
 # Migrating from PHP
 
+Find the Rust equivalents of Simple QrCode methods and see where QR encoding, rendering, and payloads behave differently.
+
 | PHP | Laravel for Rust |
 | --- | --- |
 | Composer package discovery | Register `QrCodeServiceProvider` with `with_providers`. |
