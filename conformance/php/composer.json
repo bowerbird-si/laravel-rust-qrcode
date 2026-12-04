@@ -1,0 +1,16 @@
+{
+    "name": "bowerbird-si/laravel-rust-qrcode-conformance",
+    "description": "The PHP oracle for laravel-rust-qrcode's conformance fixtures.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "simplesoftwareio/simple-qrcode": "4.2.0"
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.4.0"
+        }
+    }
+}
