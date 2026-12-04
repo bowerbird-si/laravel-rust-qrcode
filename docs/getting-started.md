@@ -48,7 +48,7 @@ A route can inject the factory. Each call to `builder()` starts with fresh optio
 use laravel::{container::Inject, http::Response};
 use laravel_rust_qrcode::{Format, QrCodeFactory};
 
-async fn ticket_code(Inject(qr): Inject<QrCodeFactory>) -> laravel::Result<Response> {
+async fn ticket_code(qr: Inject<QrCodeFactory>) -> laravel::Result<Response> {
     Ok(qr.builder()
         .format(Format::Png)
         .size(174)
