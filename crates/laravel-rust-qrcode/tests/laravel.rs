@@ -24,7 +24,10 @@ fn app() -> Application {
                 route.get("/code.png", image);
                 #[cfg(feature = "minijinja")]
                 route.get("/code", || async {
-                    laravel::view::view("code", [("payload", "<script>é</script>")])
+                    laravel::view::view(
+                        "code",
+                        std::collections::BTreeMap::from([("payload", "<script>é</script>")]),
+                    )
                 });
             });
         })
@@ -61,8 +64,12 @@ async fn template_emits_safe_svg_and_a_scannable_png() {
     let html = result.text();
     assert!(html.contains("<svg xmlns="), "{html}");
     assert!(!html.contains("<script>"), "{html}");
-    let (_, image) = html.split_once("src=\"data:image/png;base64,").unwrap();
-    let bytes = STANDARD.decode(image.split_once('"').unwrap().0).unwrap();
+    let (_, attribute) = html.split_once("src=\"").unwrap();
+    // MiniJinja escapes slash in HTML attributes. Browsers resolve it before reading the image URI.
+    let uri = attribute.split_once('"').unwrap().0.replace("&#x2f;", "/");
+    let bytes = STANDARD
+        .decode(uri.strip_prefix("data:image/png;base64,").unwrap())
+        .unwrap();
     let mut reader = png::Decoder::new(std::io::Cursor::new(bytes))
         .read_info()
         .unwrap();
