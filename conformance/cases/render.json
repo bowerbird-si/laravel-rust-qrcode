@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {"id": "default-svg", "format": "svg", "text": "HELLO"},
+    {"id": "sized-svg", "format": "svg", "text": "HELLO", "size": 125, "margin": 2},
+    {"id": "sized-eps", "format": "eps", "text": "HELLO", "size": 125, "margin": 2},
+    {"id": "raster-png", "format": "png", "text": "HELLO", "size": 125, "margin": 2, "samples": [[0, 0], [12, 12], [17, 47], [27, 27]]},
+    {"id": "colored-png", "format": "png", "text": "HELLO", "size": 125, "margin": 2, "foreground": [17, 34, 51], "background": [240, 230, 220], "samples": [[0, 0], [12, 12], [17, 47], [27, 27]]},
+    {"id": "alpha-png", "format": "png", "text": "HELLO", "size": 125, "margin": 2, "background": [0, 0, 0, 0], "foreground": [0, 0, 0, 50], "samples": [[0, 0], [12, 12]]},
+    {"id": "eye-color-position", "format": "png", "text": "HELLO", "size": 125, "margin": 2, "eye_color": [0, 255, 0, 0, 0, 0, 255], "samples": [[12, 12], [17, 17], [27, 27]]},
+    {"id": "invalid-format", "format": "jpeg", "text": "HELLO", "error": true}
+  ]
+}
