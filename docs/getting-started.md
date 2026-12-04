@@ -4,7 +4,7 @@ Install the Rust QR code package, render a PNG, and register its Laravel route a
 
 ```toml
 [dependencies]
-laravel-rust-qrcode = { git = "https://github.com/bowerbird-si/laravel-rust-qrcode" }
+laravel-rust-qrcode = "0.1.0"
 ```
 
 The `minijinja` feature is on by default and adds template functions. Set `default-features = false` for
