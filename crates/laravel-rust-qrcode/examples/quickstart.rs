@@ -1,5 +1,13 @@
-//! Quick start: the README shows this program, and CI builds and runs it.
+//! Generate a PNG QR code with a four-module quiet zone.
 
-fn main() {
-    println!("laravel-rust-qrcode {}", laravel_rust_qrcode::version());
+use laravel_rust_qrcode::{Format, Generator};
+
+fn main() -> Result<(), laravel_rust_qrcode::Error> {
+    let code = Generator::new()
+        .format(Format::Png)
+        .size(174)
+        .margin(4)
+        .generate("https://example.test/")?;
+    println!("{} ({} bytes)", code.content_type(), code.as_bytes().len());
+    Ok(())
 }

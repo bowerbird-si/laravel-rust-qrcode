@@ -35,8 +35,9 @@ verified = 2026-12-04
 [[ability]]
 id = "generate"
 upstream = "Generator::generate and Writer defaults"
-status = "planned"
+status = "covered"
 core = true
+tests = ["crates/laravel-rust-qrcode/tests/laravel.rs::provider_supplies_an_independent_builder_and_png_route"]
 
 [[ability]]
 id = "generate.file"
@@ -199,7 +200,8 @@ status = "planned"
 [[ability]]
 id = "renderer.writer"
 upstream = "Generator::getWriter"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-qrcode/tests/laravel.rs::explicit_writer_accepts_a_fixed_version_and_renderer"]
 
 [[ability]]
 id = "renderer.get"
@@ -284,28 +286,35 @@ tests = ["crates/laravel-rust-qrcode-core/tests/payloads.rs::matches_php_helpers
 [[ability]]
 id = "laravel.provider.register"
 upstream = "QrCodeServiceProvider::register and Composer discovery"
-status = "planned"
+status = "diverged"
+reason = "Laravel for Rust applications explicitly add the provider. PHP auto-discovers the provider through Composer."
+tests = ["crates/laravel-rust-qrcode/tests/laravel.rs::provider_supplies_an_independent_builder_and_png_route"]
 
 [[ability]]
 id = "laravel.provider.provides"
 upstream = "QrCodeServiceProvider::provides"
-status = "planned"
+status = "diverged"
+reason = "The Rust provider registers an injectable factory. It uses no PHP string binding or provider service list."
+tests = ["crates/laravel-rust-qrcode/tests/laravel.rs::provider_supplies_an_independent_builder_and_png_route"]
 
 [[ability]]
 id = "laravel.facade"
 upstream = "QrCode facade alias and cache clear"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-qrcode/tests/laravel.rs::provider_supplies_an_independent_builder_and_png_route"]
 
 [[ability]]
 id = "laravel.html"
 upstream = "Generator::generate HtmlString and documented Blade use"
-status = "planned"
+status = "covered"
 core = true
+tests = ["crates/laravel-rust-qrcode/tests/laravel.rs::template_emits_safe_svg_and_a_scannable_png"]
 
 [[ability]]
 id = "laravel.image"
 upstream = "Documented email embed and base64 PNG"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-qrcode/tests/laravel.rs::template_emits_safe_svg_and_a_scannable_png"]
 
 [[ability]]
 id = "encoding.shift-jis"
