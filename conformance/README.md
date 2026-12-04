@@ -20,3 +20,17 @@ scripts/kit parity check     # fails if the committed fixtures differ from what 
 ```
 
 Never edit a fixture by hand. The php-parity skill describes cases, diffs and differences from PHP.
+
+
+## Encoding cases
+
+The fixture count is the number of records under `cases` across generated fixture files.
+Each case records the source bytes and encoded segment bytes as base64, the requested
+encoding, and the mode, ECI, error correction, version, mask and border-free module rows
+reported by Bacon. PHP errors have a class and message. The Rust suite independently
+decodes the ordinary builder's output into bytes. For matching encodings and modes it
+also forces PHP's version and mask and checks the complete matrix.
+
+Go pins these fixtures through `[fixtures] source` and uses the same ability IDs in
+`parity.toml`. A native binary API has separate tests because the PHP writer accepts
+UTF-8 source text and transcodes it in byte mode.
