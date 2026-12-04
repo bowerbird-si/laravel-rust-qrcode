@@ -7,16 +7,18 @@ license.workspace = true
 repository.workspace = true
 homepage.workspace = true
 authors.workspace = true
-description = "Framework-free QR codes for Laravel for Rust. Community package, not affiliated with Laravel."
+description = "Rust port of simplesoftwareio/simple-qrcode for SVG, PNG and EPS. Community package, not affiliated with Laravel."
 readme = "README.md"
 documentation = "https://docs.rs/laravel-rust-qrcode-core"
-keywords = ["laravel", "qrcode"]
+keywords = ["qrcode", "qr", "laravel"]
 categories = ["encoding", "multimedia::images"]
 include = ["src/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
 
 [dependencies]
 encoding_rs = "0.8"
+email_address = { version = "0.2", default-features = false }
 qrcodegen = "1.8"
+png = "0.18"
 
 [dev-dependencies]
 base64 = "0.22"

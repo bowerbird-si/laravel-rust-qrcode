@@ -1,0 +1,234 @@
+//! Text payloads for common QR reader actions.
+
+use std::{fmt, fmt::Write as _};
+
+/// A supplied value cannot be represented in the requested payload.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[non_exhaustive]
+pub enum PayloadError {
+    /// Email address validation failed.
+    Email,
+    /// Coordinates are nonfinite or outside their allowed ranges.
+    Coordinates,
+    /// Bitcoin amount is not a nonnegative decimal.
+    BitcoinAmount,
+}
+
+impl fmt::Display for PayloadError {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter.write_str(match self {
+            Self::Email => "invalid email address",
+            Self::Coordinates => "latitude or longitude is outside its allowed range",
+            Self::BitcoinAmount => "Bitcoin amount must be a nonnegative decimal",
+        })
+    }
+}
+
+impl std::error::Error for PayloadError {}
+
+/// Creates the email text used by PHP's `Generator::email`.
+///
+/// The recipient can be omitted. Query values follow PHP's form encoding.
+pub fn email(to: Option<&str>, subject: Option<&str>, body: Option<&str>) -> Result<String, PayloadError> {
+    let to = match to {
+        Some(address) if !email_address::EmailAddress::is_valid(address) => return Err(PayloadError::Email),
+        supplied => supplied.unwrap_or_default(),
+    };
+    let mut payload = format!("mailto:{to}");
+    append_query(
+        &mut payload,
+        [("subject", subject), ("body", body)],
+        UrlEncoding::Form,
+    );
+    Ok(payload)
+}
+
+/// Creates a coordinate payload, equivalent to PHP's `Generator::geo`.
+pub fn geo(latitude: f64, longitude: f64) -> Result<String, PayloadError> {
+    if !(-90.0..=90.0).contains(&latitude) || !(-180.0..=180.0).contains(&longitude) {
+        return Err(PayloadError::Coordinates);
+    }
+    Ok(format!("geo:{latitude},{longitude}"))
+}
+
+/// Creates a dial link, equivalent to PHP's `Generator::phoneNumber`.
+#[must_use]
+pub fn phone_number(number: &str) -> String {
+    format!("tel:{number}")
+}
+
+/// Creates an SMS URI, corresponding to PHP's `Generator::SMS`.
+///
+/// The body uses an escaped query parameter so reserved characters remain in the message.
+#[must_use]
+pub fn sms(number: Option<&str>, body: Option<&str>) -> String {
+    let mut payload = format!("sms:{}", number.unwrap_or_default());
+    append_query(&mut payload, [("body", body)], UrlEncoding::Percent);
+    payload
+}
+
+/// Wi-Fi security type, corresponding to PHP's `Generator::wiFi` encryption option.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[non_exhaustive]
+pub enum WifiSecurity {
+    /// An unsecured network.
+    Open,
+    /// A WPA or WPA2 network.
+    Wpa,
+    /// A WEP network.
+    Wep,
+}
+
+/// Wi-Fi settings, corresponding to the arguments of PHP's `Generator::wiFi`.
+#[derive(Clone, Copy, Debug)]
+pub struct Wifi<'a> {
+    ssid: &'a str,
+    security: Option<WifiSecurity>,
+    password: Option<&'a str>,
+    hidden: Option<bool>,
+}
+
+impl<'a> Wifi<'a> {
+    /// Creates a Wi-Fi payload for an SSID.
+    #[must_use]
+    pub const fn new(ssid: &'a str) -> Self {
+        Self {
+            ssid,
+            security: None,
+            password: None,
+            hidden: None,
+        }
+    }
+
+    /// Sets the authentication type and password.
+    #[must_use]
+    pub const fn security(self, security: WifiSecurity, password: Option<&'a str>) -> Self {
+        self.with_network_fields(Some(security), password)
+    }
+
+    /// Sets the authentication type and password independently. PHP accepts either field on its own.
+    #[must_use]
+    pub const fn with_network_fields(
+        mut self,
+        security: Option<WifiSecurity>,
+        password: Option<&'a str>,
+    ) -> Self {
+        self.security = security;
+        self.password = password;
+        self
+    }
+
+    /// Records whether the network is hidden.
+    #[must_use]
+    pub const fn hidden(mut self, hidden: bool) -> Self {
+        self.hidden = Some(hidden);
+        self
+    }
+
+    /// Encodes the Wi-Fi settings, escaping delimiters inside field values.
+    #[must_use]
+    pub fn payload(self) -> String {
+        let security = self.security.map(|security| match security {
+            WifiSecurity::Open => "nopass",
+            WifiSecurity::Wpa => "WPA",
+            WifiSecurity::Wep => "WEP",
+        });
+        let hidden = self.hidden.map(|hidden| if hidden { "true" } else { "false" });
+        let mut payload = String::from("WIFI:");
+        for (key, value) in [
+            ("T", security),
+            ("S", Some(self.ssid)),
+            ("P", self.password),
+            ("H", hidden),
+        ] {
+            if let Some(value) = value {
+                payload.push_str(key);
+                payload.push(':');
+                for character in value.chars() {
+                    if matches!(character, '\\' | ';' | ',' | ':' | '"') {
+                        payload.push('\\');
+                    }
+                    payload.push(character);
+                }
+                payload.push(';');
+            }
+        }
+        payload.push(';');
+        payload
+    }
+}
+
+/// Optional parameters accepted by PHP's `Generator::BTC`.
+#[derive(Clone, Copy, Debug, Default)]
+#[non_exhaustive]
+pub struct BitcoinOptions<'a> {
+    /// Decimal amount without a currency suffix.
+    pub amount: Option<&'a str>,
+    /// Address label.
+    pub label: Option<&'a str>,
+    /// Invoice message.
+    pub message: Option<&'a str>,
+    /// Payment request URL.
+    pub return_address: Option<&'a str>,
+}
+
+/// Creates a Bitcoin URI, equivalent to PHP's `Generator::BTC`.
+///
+/// Use a decimal string to preserve the amount exactly.
+pub fn btc(address: &str, options: BitcoinOptions<'_>) -> Result<String, PayloadError> {
+    if let Some(amount) = options.amount {
+        let (whole, fractional) = amount
+            .split_once('.')
+            .map_or((amount, None), |(whole, rest)| (whole, Some(rest)));
+        let is_decimal_part = |part: &str| !part.is_empty() && part.bytes().all(|byte| byte.is_ascii_digit());
+        if !is_decimal_part(whole) || fractional.is_some_and(|part| !is_decimal_part(part)) {
+            return Err(PayloadError::BitcoinAmount);
+        }
+    }
+    let mut payload = format!("bitcoin:{address}");
+    append_query(
+        &mut payload,
+        [
+            ("amount", options.amount),
+            ("label", options.label),
+            ("message", options.message),
+            ("r", options.return_address),
+        ],
+        UrlEncoding::Form,
+    );
+    Ok(payload)
+}
+
+#[derive(Clone, Copy)]
+enum UrlEncoding {
+    Form,
+    Percent,
+}
+
+fn append_query<'a>(
+    output: &mut String,
+    values: impl IntoIterator<Item = (&'a str, Option<&'a str>)>,
+    encoding: UrlEncoding,
+) {
+    let mut delimiter = '?';
+    for (name, value) in values {
+        if let Some(value) = value {
+            output.push(delimiter);
+            delimiter = '&';
+            output.push_str(name);
+            output.push('=');
+            for byte in value.bytes() {
+                match byte {
+                    b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'.' | b'_' => {
+                        output.push(char::from(byte))
+                    }
+                    b'~' if matches!(encoding, UrlEncoding::Percent) => output.push('~'),
+                    b' ' if matches!(encoding, UrlEncoding::Form) => output.push('+'),
+                    _ => {
+                        let _ = write!(output, "%{byte:02X}");
+                    }
+                }
+            }
+        }
+    }
+}

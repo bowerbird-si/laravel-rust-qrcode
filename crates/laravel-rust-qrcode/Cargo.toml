@@ -1,9 +1,9 @@
 [package]
 name = "laravel-rust-qrcode"
-description = "Generate SVG, PNG and EPS QR codes in Laravel for Rust. Community package, not affiliated with Laravel."
+description = "Rust port of simplesoftwareio/simple-qrcode for SVG, PNG and EPS. Community package, not affiliated with Laravel."
 documentation = "https://docs.rs/laravel-rust-qrcode"
 readme = "README.md"
-keywords = ["laravel", "qrcode"]
+keywords = ["qrcode", "qr", "laravel"]
 categories = ["web-programming"]
 include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
 version.workspace = true

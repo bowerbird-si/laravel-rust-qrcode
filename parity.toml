@@ -41,41 +41,50 @@ core = true
 [[ability]]
 id = "generate.file"
 upstream = "Generator::generate with filename"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-qrcode-core/tests/rendering.rs::bounds_canvas_and_writes_images_to_local_paths"]
 
 [[ability]]
 id = "format.svg"
 upstream = "Generator::format('svg')"
-status = "planned"
+status = "covered"
 core = true
+tests = ["crates/laravel-rust-qrcode-core/tests/rendering.rs::matches_php_dimensions_and_solid_colors"]
 
 [[ability]]
 id = "format.png"
 upstream = "Generator::format('png')"
-status = "planned"
+status = "covered"
 core = true
+tests = ["crates/laravel-rust-qrcode-core/tests/rendering.rs::matches_php_dimensions_and_solid_colors"]
 
 [[ability]]
 id = "format.eps"
 upstream = "Generator::format('eps')"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-qrcode-core/tests/rendering.rs::matches_php_dimensions_and_solid_colors"]
 
 [[ability]]
 id = "format.invalid"
 upstream = "Generator::format validation"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-qrcode-core/tests/rendering.rs::matches_php_dimensions_and_solid_colors"]
 
 [[ability]]
 id = "size"
 upstream = "Generator::size"
-status = "planned"
+status = "diverged"
 core = true
+reason = "The canvas is bounded to 4096 pixels or points, and PNG needs at least one pixel per module. PHP delegates invalid and resource-intensive dimensions to the backend."
+tests = ["crates/laravel-rust-qrcode-core/tests/rendering.rs::bounds_canvas_and_writes_images_to_local_paths"]
 
 [[ability]]
 id = "margin"
 upstream = "Generator::margin"
-status = "planned"
+status = "diverged"
 core = true
+reason = "The margin is nonnegative and capped at 64 modules per side before rendering. PHP forwards the raw integer to the backend."
+tests = ["crates/laravel-rust-qrcode-core/tests/rendering.rs::bounds_canvas_and_writes_images_to_local_paths"]
 
 [[ability]]
 id = "correction"
@@ -101,17 +110,21 @@ tests = ["crates/laravel-rust-qrcode-core/tests/encoding.rs::matches_php_payload
 [[ability]]
 id = "color.foreground"
 upstream = "Generator::color"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-qrcode-core/tests/rendering.rs::matches_php_dimensions_and_solid_colors"]
 
 [[ability]]
 id = "color.background"
 upstream = "Generator::backgroundColor"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-qrcode-core/tests/rendering.rs::matches_php_dimensions_and_solid_colors"]
 
 [[ability]]
 id = "color.create"
 upstream = "Generator::createColor"
-status = "planned"
+status = "diverged"
+reason = "The native color type takes RGB and alpha bytes. PHP uses RGB bytes with an optional 0–100 opacity percentage."
+tests = ["crates/laravel-rust-qrcode-core/tests/rendering.rs::matches_php_dimensions_and_solid_colors"]
 
 [[ability]]
 id = "gradient"
@@ -191,7 +204,8 @@ status = "planned"
 [[ability]]
 id = "renderer.get"
 upstream = "Generator::getRenderer"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-qrcode-core/tests/rendering.rs::matches_php_dimensions_and_solid_colors"]
 
 [[ability]]
 id = "renderer.style"
@@ -201,7 +215,9 @@ status = "planned"
 [[ability]]
 id = "renderer.format"
 upstream = "Generator::getFormatter"
-status = "planned"
+status = "diverged"
+reason = "Rust exposes the format and the renderer can use it with any encoded matrix. It does not expose a Bacon-compatible mutable backend."
+tests = ["crates/laravel-rust-qrcode-core/tests/rendering.rs::matches_php_dimensions_and_solid_colors"]
 
 [[ability]]
 id = "renderer.module"
@@ -221,37 +237,49 @@ status = "planned"
 [[ability]]
 id = "helper.email"
 upstream = "Generator::email and Email"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-qrcode-core/tests/payloads.rs::matches_php_helpers_and_documented_differences"]
 
 [[ability]]
 id = "helper.geo"
 upstream = "Generator::geo and Geo"
-status = "planned"
+status = "diverged"
+reason = "The helper rejects coordinates outside the finite geographic range and emits decimal notation where PHP may emit scientific notation."
+tests = ["crates/laravel-rust-qrcode-core/tests/payloads.rs::matches_php_helpers_and_documented_differences"]
 
 [[ability]]
 id = "helper.phone"
 upstream = "Generator::phoneNumber and PhoneNumber"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-qrcode-core/tests/payloads.rs::matches_php_helpers_and_documented_differences"]
 
 [[ability]]
 id = "helper.sms"
 upstream = "Generator::SMS and SMS"
-status = "planned"
+status = "diverged"
+reason = "The SMS body is percent-encoded after a question mark in the URI, so special characters remain in the body."
+tests = ["crates/laravel-rust-qrcode-core/tests/payloads.rs::matches_php_helpers_and_documented_differences"]
 
 [[ability]]
 id = "helper.wifi"
 upstream = "Generator::wiFi and WiFi"
-status = "planned"
+status = "diverged"
+reason = "Wi-Fi values escape field delimiters, hidden flags are spelled true or false, and the payload ends with a doubled semicolon."
+tests = ["crates/laravel-rust-qrcode-core/tests/payloads.rs::matches_php_helpers_and_documented_differences"]
 
 [[ability]]
 id = "helper.btc"
 upstream = "Generator::BTC and BTC"
-status = "planned"
+status = "diverged"
+reason = "Bitcoin amounts use decimal strings and an empty option set omits the question mark."
+tests = ["crates/laravel-rust-qrcode-core/tests/payloads.rs::matches_php_helpers_and_documented_differences"]
 
 [[ability]]
 id = "helper.dispatch"
 upstream = "Generator::__call and DataTypeInterface"
-status = "planned"
+status = "diverged"
+reason = "Typed Rust functions replace PHP magic method dispatch. Callers with custom payloads pass the text directly to the encoder."
+tests = ["crates/laravel-rust-qrcode-core/tests/payloads.rs::matches_php_helpers_and_documented_differences"]
 
 [[ability]]
 id = "laravel.provider.register"
