@@ -88,6 +88,14 @@ See the [guide](docs/index.md).
 18 tests · 83 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
+<!-- kit:related -->
+## Related packages
+
+- [`laravel-go-qrcode`](https://github.com/bowerbird-si/laravel-go-qrcode) ([docs](https://oss.bowerbird.si/go-qrcode/)): the Go version of this package.
+- [`laravel-rust-barcode`](https://github.com/bowerbird-si/laravel-rust-barcode) ([docs](https://oss.bowerbird.si/barcode/)): linear 1D barcodes, Data Matrix and PDF417 alongside QR codes.
+- [`laravel-rust-ogm`](https://github.com/bowerbird-si/laravel-rust-ogm) ([docs](https://oss.bowerbird.si/ogm/)): structured Belgian OGM/VCS references for invoice payment QR codes.
+<!-- /kit:related -->
+
 ## Contributing
 
 Issues and pull requests are welcome, of any size: bug reports, failing test cases, docs fixes, new
