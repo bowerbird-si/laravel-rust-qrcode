@@ -1,8 +1,8 @@
 # Payloads
 
-Build QR payload strings for Wi-Fi networks, email drafts, geographic coordinates, phone calls, SMS messages and Bitcoin URIs, then pass the result to `Generator` or `Encoder`.
+Build QR payloads for Wi-Fi, email, geo, phone, SMS, Bitcoin, and EPC069-12 SEPA payments for `Generator` or `Encoder`.
 
-The helpers live under `laravel_rust_qrcode::payload` (and `laravel_rust_qrcode_core::payload`). Each helper produces a `String` (or `Result<String, PayloadError>`) that you render with any format (`Svg`, `Png` or `Eps`).
+The helpers live under `laravel_rust_qrcode::payload` (and `laravel_rust_qrcode_core::payload`). Each helper produces a `String` (or `Result<String, PayloadError>`) that you render with any format (`Svg`, `Png` or `Eps`), while `EpcSepa` also pairs with `Generator::generate_sepa` and `QrCode::encode_sepa`.
 
 ## Payload helpers at a glance
 
@@ -14,6 +14,7 @@ The helpers live under `laravel_rust_qrcode::payload` (and `laravel_rust_qrcode_
 | `payload::sms` | `(Option<&str>, Option<&str>) -> String` | Recipient inserted verbatim; body query percent-escaped; validate untrusted recipients first |
 | `payload::Wifi` | `Wifi::new(ssid).security(...).hidden(...).payload() -> String` | Escapes `\`, `;`, `,`, `:` and `"`; does not validate SSID/password contents |
 | `payload::btc` | `(&str, BitcoinOptions<'_>) -> Result<String, PayloadError>` | Checks decimal digits with optional nonempty fraction (`PayloadError::BitcoinAmount`); inserts `address` verbatim |
+| `payload::EpcSepa` | `EpcSepa::new(beneficiary, iban)...payload() -> Result<String, PayloadError>` | Validates EPC069-12 v002 fields, IBAN checksum, amount bounds, remittance mutual exclusion, and 331-byte cap |
 
 ## Wi-Fi credentials
 

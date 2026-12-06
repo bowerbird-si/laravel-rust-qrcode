@@ -1,6 +1,6 @@
 tagline = "QR codes for routes, templates, and files."
-lead = "Serve a QR image from a Laravel route, put it in a MiniJinja view, or render it with the standalone Rust core. The encoder and renderers are checked against fixtures produced by Simple QrCode 4.2.0."
-install = "cargo add laravel-rust-qrcode@0.1.0"
+lead = "Serve a QR image from a Laravel route, render it in a MiniJinja or oxblade view, or use the standalone Rust core. The encoder and renderers are checked against fixtures produced by Simple QrCode 4.2.0."
+install = "cargo add laravel-rust-qrcode"
 
 [[feature]]
 title = "SVG, PNG, and EPS"
@@ -8,11 +8,11 @@ text = "Set the size, quiet zone, and colors for any of the three formats. PNG w
 
 [[feature]]
 title = "Laravel routes and views"
-text = "Use `Generator::response` in a route or register the service provider for inline SVG and PNG data URIs in MiniJinja."
+text = "Use `Generator::response` in a route, render inline SVG and PNG data URIs in MiniJinja, or enable `oxblade` for `qrcode()`, `qrcode_png()`, and `<x-qrcode />`."
 
 [[feature]]
 title = "Payload helpers"
-text = "Build QR payloads for email, geographic coordinates, phone calls, SMS, Wi-Fi, and Bitcoin."
+text = "Build QR payloads for email, geographic coordinates, phone calls, SMS, Wi-Fi, Bitcoin, and EPC069-12 SEPA euro transfers."
 
 [[example]]
 title = "Generate a PNG"
@@ -30,4 +30,36 @@ fn main() -> Result<(), laravel_rust_qrcode::Error> {
     println!("{} ({} bytes)", code.content_type(), code.as_bytes().len());
     Ok(())
 }
+"""
+
+[[example]]
+title = "Generate a SEPA invoice payment QR"
+text = "Build an EPC069-12 euro credit transfer payload and render it with raw UTF-8 encoding and medium error correction."
+lang = "rust"
+code = """
+use laravel_rust_qrcode::{Format, Generator, payload::EpcSepa};
+
+fn main() -> Result<(), laravel_rust_qrcode::Error> {
+    let transfer = EpcSepa::new("Example Shop", "BE59000000012326")
+        .amount_cents(1_234)
+        .remittance_text("Invoice 1042");
+
+    let code = Generator::new()
+        .format(Format::Png)
+        .size(300)
+        .margin(4)
+        .generate_sepa(&transfer)?;
+    println!("{} ({} bytes)", code.content_type(), code.as_bytes().len());
+    Ok(())
+}
+"""
+
+[[example]]
+title = "Render in an oxblade view"
+text = "Enable the optional `oxblade` feature for the `qrcode()` / `qrcode_png()` helpers and `<x-qrcode />` component."
+lang = "html"
+code = """
+<div>{{ qrcode(ticket_url, 174, 4) }}</div>
+<img src="{{ qrcode_png(ticket_url, 174, 4) }}" alt="Ticket QR code">
+<x-qrcode :data="ticket_url" size="174" margin="4" error-correction="M" />
 """

@@ -1,6 +1,6 @@
 # Getting started
 
-Install `laravel-rust-qrcode` (or standalone `laravel-rust-qrcode-core`), render your first PNG or SVG QR code and register Laravel routes and template helpers.
+Install `laravel-rust-qrcode`, render your first PNG or SVG QR code, and register Laravel routes and MiniJinja or Blade helpers.
 
 ## Choose a crate and features
 
@@ -8,17 +8,24 @@ Add `laravel-rust-qrcode` to a Laravel for Rust project:
 
 ```toml
 [dependencies]
-laravel-rust-qrcode = "0.1.0"
+laravel-rust-qrcode = "0.1"
 ```
 
-The `minijinja` feature is enabled by default and installs the `qrcode` and `qrcode_png` template helpers. If your app does not render MiniJinja views, disable default features without losing `Generator`, `QrCodeFactory` or HTTP responses:
+The `minijinja` feature is enabled by default and installs the `qrcode` and `qrcode_png` template helpers. If your app does not render MiniJinja views, disable default features without losing `Generator`, `QrCodeFactory`, or HTTP responses:
 
 ```toml
 [dependencies]
-laravel-rust-qrcode = { version = "0.1.0", default-features = false }
+laravel-rust-qrcode = { version = "0.1", default-features = false }
 ```
 
-For use outside Laravel, depend directly on `laravel-rust-qrcode-core = "0.1.0"` for `Encoder`, `Renderer`, `QrCode` and `payload`.
+Enable the optional `sepa` feature when building EPC069-12 SEPA payment QR codes with typed IBAN and Belgian OGM/VCS references (`payload::{Iban, Ogm}`), and `oxblade` for Blade views (see [Render inside Blade views](#render-inside-blade-views)):
+
+```toml
+[dependencies]
+laravel-rust-qrcode = { version = "0.1", features = ["sepa"] }
+```
+
+For use outside Laravel, depend directly on `laravel-rust-qrcode-core = "0.1"` (also with optional `features = ["sepa"]`) for `Encoder`, `Renderer`, `QrCode`, and `payload`.
 
 ## Render your first QR code
 
@@ -144,6 +151,6 @@ For an Oxblade environment outside Laravel, call
 ## Next steps
 
 - Learn all encoding, sizing, color, EPS and custom-matrix APIs in [Encoding and rendering](encoding-and-rendering.md).
-- Build structured Wi-Fi, email, SMS, phone, geo and Bitcoin QR codes in [Payloads](payloads.md).
+- Build structured Wi-Fi, SEPA payment, email, SMS, phone, geo, and Bitcoin QR codes in [Payloads](payloads.md).
 - Copy complete tested examples from the [Cookbook](cookbook.md).
 - Look up error variants and PNG sizing rules in [Troubleshooting](troubleshooting.md).

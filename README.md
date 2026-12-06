@@ -88,7 +88,7 @@ See the [guide](docs/index.md) and [Blade setup](docs/getting-started.md#render-
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-36 tests · 83 PHP fixtures (counted by `kit readme`)
+39 tests · 83 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

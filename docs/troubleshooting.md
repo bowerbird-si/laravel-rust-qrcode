@@ -56,9 +56,14 @@ Look up every error type in `laravel-rust-qrcode` and `laravel-rust-qrcode-core`
 - **Cause:** `qrcode(...)` and `qrcode_png(...)` wrap encoding/rendering errors (empty text, oversized margin, PNG canvas too small) into MiniJinja `InvalidOperation` errors.
 - **Fix:** Ensure the template value is nonempty and pass an explicit `size` large enough for the payload and `margin` (for example `{{ qrcode_png(url, 240, 4) }}`).
 
+### `<x-qrcode />` fails with a Blade render error
+
+- **Cause:** `<x-qrcode />` requires a nonempty `data` or `value` prop, validates `size` (`1..=4096`), `margin` (`0..=64`), `error-correction` (`L`, `M`, `Q`, `H`), and `#RRGGBB` hex colors (`foreground` / `background`), and wraps QR generation errors into Blade render errors. Extra attributes are not forwarded to the rendered `<svg>`.
+- **Fix:** Pass a nonempty string to `data` (or `value`), use 6-digit `#RRGGBB` colors, and wrap the component in a container element if you need custom HTML classes or wrapper attributes.
+
 ### Looking for gradients, rounded dots, custom eyes or logo overlays
 
-- **Cause:** Module styles, finder eye styling, gradients and merged PNG logos are planned for a future release and are not yet implemented in `laravel-rust-qrcode` 0.1.0.
+- **Cause:** Module styles, finder eye styling, gradients and merged PNG logos are planned for a future release and are not yet implemented in the current release.
 - **Fix:** Check [PHP parity](parity.md) for the current coverage matrix, or render a custom SVG/image from the raw `QrCode` matrix via `Encoder::encode` and `qr.is_dark(x, y)`.
 
 ### Compiling without MiniJinja pulls in unused template dependencies

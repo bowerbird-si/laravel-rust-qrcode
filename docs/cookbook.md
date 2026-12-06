@@ -1,6 +1,6 @@
 # Cookbook
 
-Complete, tested Rust recipes for guest Wi-Fi cards, Laravel PNG routes, MiniJinja templates, print-ready EPS output, structured payment/contact payloads and custom matrix renderers.
+Tested Rust recipes for Wi-Fi cards, SEPA invoices, Laravel PNG routes, MiniJinja and oxblade views, EPS, and custom matrices.
 
 Runnable versions of these recipes are compiled and verified in `crates/laravel-rust-qrcode/tests/cookbook.rs`.
 
@@ -98,6 +98,69 @@ let app = Application::configure()
 ```
 
 Both helpers encode text as UTF-8 regardless of `Generator`'s Latin-1 default, and `qrcode(...)` marks its generated SVG output safe so MiniJinja does not escape the tags.
+
+## Render `<x-qrcode />` and helpers in oxblade templates
+
+With the optional `oxblade` feature enabled, call `blade::register(builder)` on a standalone Oxblade environment (or add `BladeServiceProvider` and `QrCodeServiceProvider` together in Laravel) to use `qrcode()`, `qrcode_png()`, and `<x-qrcode />`:
+
+```rust
+use laravel_rust_qrcode::blade;
+use oxblade::{engine::Environment, loader::MemoryLoader, value::ValueMap};
+
+let env = blade::register(Environment::builder(MemoryLoader::new())).build();
+let html = env.render_str(
+    r##"<x-qrcode data="https://example.test/tickets/42" size="174" margin="4" error-correction="M" foreground="#123456" background="#f0f1f2" />"##,
+    ValueMap::new(),
+)?;
+assert!(html.starts_with("<svg "));
+```
+
+`<x-qrcode />` encodes payloads as UTF-8, validates `#RRGGBB` colors and error-correction levels (`L`, `M`, `Q`, `H`), and does not forward arbitrary extra attributes into the rendered SVG.
+
+## SEPA invoice payment QR code (EPC069-12)
+
+Build an EPC069-12 version `002` euro credit transfer QR code for an invoice with `EpcSepa` and `Generator::generate_sepa`. The helper always encodes raw UTF-8 bytes at error-correction level `Medium` while keeping the generator's format, size, margin, and colors:
+
+```rust
+use laravel_rust_qrcode::{Format, Generator, payload::EpcSepa};
+
+let transfer = EpcSepa::new("Example Shop", "BE59000000012326")
+    .amount_cents(1_234)
+    .remittance_text("Invoice 1042");
+
+let png = Generator::new()
+    .format(Format::Png)
+    .size(300)
+    .margin(4)
+    .generate_sepa(&transfer)?;
+
+assert_eq!(png.content_type(), "image/png");
+```
+
+With the `sepa` Cargo feature enabled, pass parsed `Iban` and Belgian `Ogm` references directly instead of formatting strings manually:
+
+```rust
+use laravel_rust_qrcode::{
+    Format, Generator,
+    payload::{EpcSepa, Iban, Ogm},
+};
+
+let account = Iban::parse("BE59 0000 0001 2326")?;
+let reference = Ogm::from_base("0000000123")?;
+let transfer = EpcSepa::from_iban("Example Shop", &account)
+    .amount_cents(1_234)
+    .ogm_reference(&reference);
+
+let svg = Generator::new()
+    .format(Format::Svg)
+    .size(300)
+    .margin(4)
+    .generate_sepa(&transfer)?;
+
+assert!(svg.as_svg().is_some());
+```
+
+Use `structured_reference` instead of `remittance_text` (or `ogm_reference`) for an already validated creditor reference such as ISO 11649 RF; setting both remittance fields returns `PayloadError::SepaRemittanceConflict`.
 
 ## Branded colors and print-ready EPS output
 

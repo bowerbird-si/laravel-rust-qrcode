@@ -3,7 +3,7 @@
 use laravel::{Application, container::Inject, http::Response, testing::MakesHttpRequests};
 use laravel_rust_qrcode::{
     Color, Encoder, Encoding, ErrorCorrection, Format, Generator, Mode, QrCodeFactory, QrCodeServiceProvider,
-    payload::{BitcoinOptions, Wifi, WifiSecurity, btc, email, geo},
+    payload::{BitcoinOptions, EpcSepa, Wifi, WifiSecurity, btc, email, geo},
 };
 
 #[test]
@@ -98,6 +98,60 @@ async fn recipe_minijinja_template_helpers() {
         .assert_ok()
         .assert_see_html("<svg ")
         .assert_see_html("data:image/png;base64,");
+}
+
+#[cfg(feature = "oxblade")]
+#[test]
+fn recipe_oxblade_component() {
+    use laravel_rust_qrcode::blade;
+    use oxblade::{engine::Environment, loader::MemoryLoader, value::ValueMap};
+
+    let env = blade::register(Environment::builder(MemoryLoader::new())).build();
+    let html = env
+        .render_str(
+            r##"<x-qrcode data="https://example.test/tickets/42" size="174" margin="4" error-correction="M" foreground="#123456" background="#f0f1f2" />"##,
+            ValueMap::new(),
+        )
+        .unwrap();
+    assert!(html.starts_with("<svg "));
+}
+
+#[test]
+fn recipe_sepa_invoice_payment_qr() {
+    let transfer = EpcSepa::new("Example Shop", "BE59000000012326")
+        .amount_cents(1_234)
+        .remittance_text("Invoice 1042");
+
+    let png = Generator::new()
+        .format(Format::Png)
+        .size(300)
+        .margin(4)
+        .generate_sepa(&transfer)
+        .unwrap();
+
+    assert_eq!(png.content_type(), "image/png");
+    assert!(png.as_bytes().starts_with(b"\x89PNG\r\n\x1a\n"));
+}
+
+#[cfg(feature = "sepa")]
+#[test]
+fn recipe_sepa_typed_iban_and_ogm() {
+    use laravel_rust_qrcode::payload::{Iban, Ogm};
+
+    let account = Iban::parse("BE59 0000 0001 2326").unwrap();
+    let reference = Ogm::from_base("0000000123").unwrap();
+    let transfer = EpcSepa::from_iban("Example Shop", &account)
+        .amount_cents(1_234)
+        .ogm_reference(&reference);
+
+    let svg = Generator::new()
+        .format(Format::Svg)
+        .size(300)
+        .margin(4)
+        .generate_sepa(&transfer)
+        .unwrap();
+
+    assert!(svg.as_svg().is_some());
 }
 
 #[test]
