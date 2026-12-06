@@ -2,6 +2,35 @@
 
 Find the Rust equivalents of Simple QrCode methods and see where QR encoding, rendering, and payloads behave differently.
 
+## Before and after
+
+PHP (`simplesoftwareio/simple-qrcode`):
+
+```php
+$png = QrCode::format('png')
+    ->size(250)
+    ->margin(4)
+    ->errorCorrection('H')
+    ->generate($url);
+```
+
+Rust (`laravel-rust-qrcode`):
+
+```rust
+use laravel_rust_qrcode::{ErrorCorrection, Format, Generator};
+
+let png = Generator::new()
+    .format(Format::Png)
+    .size(250)
+    .margin(4)
+    .error_correction(ErrorCorrection::High)
+    .generate(url)?;
+```
+
+In Blade templates with the `oxblade` feature enabled, replace `{!! QrCode::size(174)->generate($url) !!}` with `{{ qrcode(url, 174, 4) }}` or `<x-qrcode :data="url" size="174" margin="4" />`.
+
+## API mapping
+
 | PHP | Laravel for Rust |
 | --- | --- |
 | Composer package discovery | Register `QrCodeServiceProvider` with `with_providers`. |
