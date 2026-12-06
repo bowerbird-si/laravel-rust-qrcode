@@ -2,6 +2,12 @@
 
 use std::{fmt, fmt::Write as _};
 
+mod sepa;
+
+pub use sepa::EpcSepa;
+#[cfg(feature = "sepa")]
+pub use sepa::{Iban, Ogm};
+
 /// A supplied value cannot be represented in the requested payload.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[non_exhaustive]
@@ -12,6 +18,26 @@ pub enum PayloadError {
     Coordinates,
     /// Bitcoin amount is not a nonnegative decimal.
     BitcoinAmount,
+    /// SEPA BIC is not 8 or 11 ASCII letters or digits.
+    SepaBic,
+    /// SEPA beneficiary name is blank, longer than 70 characters, or not single-line text.
+    SepaBeneficiary,
+    /// SEPA IBAN is not an electronic IBAN with a valid checksum.
+    SepaIban,
+    /// SEPA amount is outside 1 through 99,999,999,999 cents.
+    SepaAmount,
+    /// SEPA purpose code is longer than four characters or is not ASCII alphanumeric.
+    SepaPurpose,
+    /// Both SEPA remittance fields are present.
+    SepaRemittanceConflict,
+    /// SEPA structured reference is longer than 35 characters or not single-line text.
+    SepaStructuredReference,
+    /// SEPA remittance text is longer than 140 characters or not single-line text.
+    SepaRemittanceText,
+    /// SEPA beneficiary-to-originator information is longer than 70 characters or not single-line text.
+    SepaInformation,
+    /// The SEPA payload exceeds 331 UTF-8 bytes.
+    SepaTooLong,
 }
 
 impl fmt::Display for PayloadError {
@@ -20,6 +46,26 @@ impl fmt::Display for PayloadError {
             Self::Email => "invalid email address",
             Self::Coordinates => "latitude or longitude is outside its allowed range",
             Self::BitcoinAmount => "Bitcoin amount must be a nonnegative decimal",
+            Self::SepaBic => "SEPA BIC must contain 8 or 11 ASCII letters or digits",
+            Self::SepaBeneficiary => {
+                "SEPA beneficiary must be a nonblank single-line name of up to 70 characters"
+            }
+            Self::SepaIban => "SEPA requires an electronic IBAN with a valid checksum",
+            Self::SepaAmount => "SEPA amount must be between 0.01 and 999999999.99 EUR",
+            Self::SepaPurpose => "SEPA purpose must contain at most four ASCII letters or digits",
+            Self::SepaRemittanceConflict => {
+                "SEPA structured reference and remittance text are mutually exclusive"
+            }
+            Self::SepaStructuredReference => {
+                "SEPA structured reference must be single-line text of up to 35 characters"
+            }
+            Self::SepaRemittanceText => {
+                "SEPA remittance text must be single-line text of up to 140 characters"
+            }
+            Self::SepaInformation => {
+                "SEPA beneficiary-to-originator information must be single-line text of up to 70 characters"
+            }
+            Self::SepaTooLong => "SEPA payload exceeds 331 UTF-8 bytes",
         })
     }
 }

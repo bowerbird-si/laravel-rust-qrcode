@@ -2,7 +2,7 @@
 
 Build QR payload strings for Wi-Fi networks, email drafts, geographic coordinates, phone calls, SMS messages and Bitcoin URIs, then pass the result to `Generator` or `Encoder`.
 
-All six helpers live under `laravel_rust_qrcode::payload` (and `laravel_rust_qrcode_core::payload`). Each helper produces a `String` (or `Result<String, PayloadError>`) that you render with any format (`Svg`, `Png` or `Eps`).
+The helpers live under `laravel_rust_qrcode::payload` (and `laravel_rust_qrcode_core::payload`). Each helper produces a `String` (or `Result<String, PayloadError>`) that you render with any format (`Svg`, `Png` or `Eps`).
 
 ## Payload helpers at a glance
 
@@ -72,6 +72,59 @@ let uri = btc("bc1qexampleaddress", opts)?;
 - Pass `amount` as a decimal string (`"0.0025"`, not a float) to avoid floating-point rounding. Digits with an optional nonempty fractional part are accepted with no eight-decimal cap; invalid strings return `PayloadError::BitcoinAmount`.
 - When all optional fields are `None`, `btc` omits the `?` query separator.
 - `btc` inserts `address` verbatim without checking checksums or characters. Validate untrusted addresses in your application before generating payment QR codes.
+
+## SEPA payment requests
+
+Use `EpcSepa` to prefill a euro transfer from an invoice. This helper has no Simple QrCode
+equivalent. It writes [EPC069-12](https://www.europeanpaymentscouncil.eu/document-library/guidance-documents/quick-response-code-guidelines-enable-data-capture-initiation)
+version `002` text and is available without the `sepa` Cargo feature.
+
+```rust
+use laravel_rust_qrcode::{Format, Generator, payload::EpcSepa};
+
+let transfer = EpcSepa::new("Example Shop", "BE59000000012326")
+    .amount_cents(1_234)
+    .remittance_text("Invoice 1042");
+
+let png = Generator::new()
+    .format(Format::Png)
+    .size(300)
+    .margin(4)
+    .generate_sepa(&transfer)?;
+```
+
+This prefills EUR 12.34 and an invoice note. Omit `amount_cents` to leave the amount open.
+Use `structured_reference` instead of `remittance_text` for an already validated creditor
+reference, such as ISO 11649 RF. Add `bic` when the payment requires it.
+
+`EpcSepa::payload` returns the text on its own. Use `QrCode::encode_sepa` for a module matrix
+without Laravel. Both QR helpers use raw UTF-8 bytes at level M, up to QR version 13.
+`Generator::generate_sepa` preserves the generator's format, sizing, margin and colors.
+
+### Typed IBAN and Belgian OGM/VCS
+
+Enable the `sepa` feature on the adapter or core crate. It adds
+[`laravel-rust-iban-core`](https://oss.bowerbird.si/iban/) and
+[`laravel-rust-ogm`](https://oss.bowerbird.si/ogm/) and re-exports their types from `payload`.
+
+```rust
+use laravel_rust_qrcode::payload::{EpcSepa, Iban, Ogm};
+
+let account = Iban::parse("BE59 0000 0001 2326")?;
+let reference = Ogm::from_base("0000000123")?;
+let transfer = EpcSepa::from_iban("Example Shop", &account)
+    .amount_cents(1_234)
+    .ogm_reference(&reference);
+let text = transfer.payload()?;
+assert!(text.ends_with("+++000/0000/12326+++"));
+```
+
+`EpcSepa::payload` returns a field-specific `PayloadError` on invalid input. If you send
+both remittance fields, it returns `SepaRemittanceConflict`. If the total exceeds 331 UTF-8
+bytes, including line feeds, it returns `SepaTooLong`. Text field limits count Unicode
+characters, not bytes. The QR helpers wrap validation failures in `EncodeError::Payload`
+(`Error::Encode` on the Laravel generator). See [Payment data](security.md) for what the
+builder validates.
 
 ## Next steps
 

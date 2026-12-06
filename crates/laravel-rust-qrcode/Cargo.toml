@@ -17,6 +17,8 @@ authors.workspace = true
 [features]
 default = ["minijinja"]
 minijinja = ["laravel/minijinja"]
+## Enables typed IBAN and Belgian OGM/VCS integration for EPC069-12 payloads.
+sepa = ["laravel-rust-qrcode-core/sepa"]
 
 [dependencies]
 base64 = "0.22"

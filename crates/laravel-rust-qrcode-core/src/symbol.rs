@@ -2,7 +2,10 @@ use std::{fmt, str::FromStr};
 
 use qrcodegen::{Mask, QrCodeEcc, QrSegment, QrSegmentMode, Version};
 
-use crate::{Encoding, EncodingError};
+use crate::{
+    Encoding, EncodingError,
+    payload::{EpcSepa, PayloadError},
+};
 
 /// Redundancy level, equivalent to PHP's `Generator::errorCorrection`.
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -78,6 +81,8 @@ pub enum EncodeError {
     Empty,
     /// The text does not fit the selected encoding.
     Encoding(EncodingError),
+    /// A structured payload failed validation.
+    Payload(PayloadError),
     /// The data does not fit the requested version and correction level.
     TooLong,
     /// The requested QR version is outside 1 through 40.
@@ -91,6 +96,7 @@ impl fmt::Display for EncodeError {
         match self {
             Self::Empty => formatter.write_str("QR payload is empty"),
             Self::Encoding(error) => error.fmt(formatter),
+            Self::Payload(error) => error.fmt(formatter),
             Self::TooLong => formatter.write_str("QR payload exceeds symbol capacity"),
             Self::InvalidVersion(version) => write!(formatter, "invalid QR version {version}"),
             Self::InvalidMask(mask) => write!(formatter, "invalid QR mask {mask}"),
@@ -102,6 +108,7 @@ impl std::error::Error for EncodeError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             Self::Encoding(error) => Some(error),
+            Self::Payload(error) => Some(error),
             _ => None,
         }
     }
@@ -195,10 +202,20 @@ impl Encoder {
     }
 
     fn symbol(self, mode: Mode, eci: Option<u8>, segment: QrSegment) -> Result<QrCode, EncodeError> {
+        self.symbol_with_max_version(mode, eci, segment, Version::MAX)
+    }
+
+    fn symbol_with_max_version(
+        self,
+        mode: Mode,
+        eci: Option<u8>,
+        segment: QrSegment,
+        max_version: Version,
+    ) -> Result<QrCode, EncodeError> {
         let (min, max) = match self.version {
             Some(version @ 1..=40) => (Version::new(version), Version::new(version)),
             Some(version) => return Err(EncodeError::InvalidVersion(version)),
-            None => (Version::MIN, Version::MAX),
+            None => (Version::MIN, max_version),
         };
         let mask = match self.mask {
             Some(mask @ 0..=7) => Some(Mask::new(mask)),
@@ -255,6 +272,31 @@ impl QrCode {
     /// Encodes text with the PHP defaults.
     pub fn encode(text: &str) -> Result<Self, EncodeError> {
         Encoder::new().encode(text)
+    }
+
+    /// Encodes an EPC069-12 SEPA transfer at error correction level M and at most version 13.
+    ///
+    /// Simple QrCode has no SEPA helper. The payload declares UTF-8, so the symbol uses
+    /// raw byte mode without ECI. This keeps the full 331-byte payload within version 13.
+    ///
+    /// ```
+    /// use laravel_rust_qrcode_core::{ErrorCorrection, QrCode, payload::EpcSepa};
+    ///
+    /// let transfer = EpcSepa::new("Example Shop", "BE59000000012326");
+    /// let symbol = QrCode::encode_sepa(&transfer)?;
+    /// assert_eq!(symbol.error_correction(), ErrorCorrection::Medium);
+    /// # Ok::<(), laravel_rust_qrcode_core::EncodeError>(())
+    /// ```
+    pub fn encode_sepa(transfer: &EpcSepa<'_>) -> Result<Self, EncodeError> {
+        let payload = transfer.payload().map_err(EncodeError::Payload)?;
+        Encoder::new()
+            .error_correction(ErrorCorrection::Medium)
+            .symbol_with_max_version(
+                Mode::Byte,
+                None,
+                QrSegment::make_bytes(payload.as_bytes()),
+                Version::new(13),
+            )
     }
 
     /// The width and height in modules, excluding the quiet zone.

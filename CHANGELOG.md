@@ -6,6 +6,11 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+### Added
+
+- Build EPC069-12 SEPA payment payloads and render payment QR codes at error correction level M.
+  Enable the optional `sepa` feature to use typed IBANs and Belgian OGM/VCS references.
+
 ## [0.1.0] - 2026-12-04
 
 ### Added

@@ -148,6 +148,24 @@ impl Generator {
         self.renderer.render(&symbol).map_err(Error::Render)
     }
 
+    /// Validates and renders an EPC069-12 SEPA transfer. Simple QrCode has no equivalent.
+    ///
+    /// Uses raw UTF-8 at error correction level M regardless of the configured encoder.
+    /// Preserves the configured renderer, including format, colors, size and margin.
+    ///
+    /// ```
+    /// use laravel_rust_qrcode::{Format, Generator, payload::EpcSepa};
+    ///
+    /// let transfer = EpcSepa::new("Example Shop", "BE59000000012326").amount_cents(1_234);
+    /// let png = Generator::new().format(Format::Png).margin(4).generate_sepa(&transfer)?;
+    /// assert_eq!(png.content_type(), "image/png");
+    /// # Ok::<(), laravel_rust_qrcode::Error>(())
+    /// ```
+    pub fn generate_sepa(&self, transfer: &payload::EpcSepa<'_>) -> Result<RenderedCode, Error> {
+        let symbol = QrCode::encode_sepa(transfer).map_err(Error::Encode)?;
+        self.renderer.render(&symbol).map_err(Error::Render)
+    }
+
     /// Generates a code and writes it to a caller-supplied path.
     pub fn write_to(&self, text: &str, path: impl AsRef<Path>) -> Result<(), Error> {
         self.generate(text)?.write_to(path).map_err(Error::Io)

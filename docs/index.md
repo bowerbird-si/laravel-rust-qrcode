@@ -15,7 +15,7 @@ Checked against 83 fixtures from [simplesoftwareio/simple-qrcode](https://github
 | If you want to… | Read |
 | --- | --- |
 | Configure encodings, error correction, fixed version/mask, colors, PNG sizing and custom matrix renderers | [Encoding and rendering](encoding-and-rendering.md) |
-| Build QR payloads for Wi-Fi, email, SMS, phone calls, coordinates and Bitcoin | [Payloads](payloads.md) |
+| Build QR payloads for Wi-Fi, email, SMS, phone calls, coordinates, Bitcoin and SEPA payments | [Payloads](payloads.md) |
 
 ## Cookbook
 
@@ -28,6 +28,7 @@ Checked against 83 fixtures from [simplesoftwareio/simple-qrcode](https://github
 | If you want to… | Read |
 | --- | --- |
 | Look up every encoder, renderer and payload error variant and fix common issues | [Troubleshooting](troubleshooting.md) |
+| Check what SEPA validation covers before printing payment details | [Payment data](security.md) |
 | See how encoding, matrices and renderers are checked against Simple QrCode 4.2.0 | [PHP parity](parity.md) |
 
 ## Migrating

@@ -1837,6 +1837,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "laravel-rust-iban-core"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4c59aa571a9d0f7407a6e17e15d3022e46e0bdc9aeaa79779d54320c48b483b3"
+
+[[package]]
 name = "laravel-rust-macro-support"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1888,6 +1894,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "laravel-rust-ogm"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "da63325a16bd4717131e30eaede722a63685780a7ecfcdb76e604ba0855ee05c"
+dependencies = [
+ "rand",
+ "thiserror",
+]
+
+[[package]]
 name = "laravel-rust-qrcode"
 version = "0.1.0"
 dependencies = [
@@ -1906,6 +1922,8 @@ dependencies = [
  "base64 0.22.1",
  "email_address",
  "encoding_rs",
+ "laravel-rust-iban-core",
+ "laravel-rust-ogm",
  "png",
  "qrcodegen",
  "rqrr",

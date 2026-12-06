@@ -14,7 +14,13 @@ keywords = ["qrcode", "qr", "laravel", "simple-qrcode", "simplesoftwareio"]
 categories = ["encoding", "multimedia::images"]
 include = ["src/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
 
+[features]
+## Enables typed IBAN and Belgian OGM/VCS integration for EPC069-12 payloads.
+sepa = ["dep:laravel-rust-iban-core", "dep:laravel-rust-ogm"]
+
 [dependencies]
+laravel-rust-iban-core = { version = "0.1", default-features = false, optional = true }
+laravel-rust-ogm = { version = "0.1", default-features = false, optional = true }
 encoding_rs = "0.8"
 email_address = { version = "0.2", default-features = false }
 qrcodegen = "1.8"
