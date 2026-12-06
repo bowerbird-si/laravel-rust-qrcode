@@ -14,3 +14,8 @@ differ between implementations.
 The [coverage matrix](https://github.com/bowerbird-si/laravel-rust-qrcode/blob/main/parity.toml) links
 the tests for covered abilities and explains intentional differences. Gradients, module styles,
 finder options, and merged logos are planned.
+
+## Next steps
+
+- Review supported options and bounds in [Encoding and rendering](encoding-and-rendering.md).
+- Look up error variants and common fixes in [Troubleshooting](troubleshooting.md).

@@ -43,3 +43,8 @@ Find the Rust equivalents of Simple QrCode methods and see where QR encoding, re
   destinations or Bitcoin addresses before passing them to the helpers.
 - Each builder uses independent options. Rendered binary output has bytes and a MIME type. Template
   functions handle inline SVG and PNG data URIs.
+
+## Next steps
+
+- Review all encoding, color and sizing rules in [Encoding and rendering](encoding-and-rendering.md).
+- Copy tested examples from the [Cookbook](cookbook.md).
