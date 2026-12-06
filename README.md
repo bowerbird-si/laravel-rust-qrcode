@@ -5,7 +5,7 @@
 <!-- /kit:badges -->
 
 Rust port of `simplesoftwareio/simple-qrcode` for SVG, PNG and EPS in Laravel for Rust. Serve an image
-from a route, show it in a MiniJinja view, or write it to a file. PNG rendering runs without Imagick.
+from a route, show it in a MiniJinja or Blade view, or write it to a file. PNG rendering runs without Imagick.
 
 PHP-generated fixtures verify encoded payloads, module matrices, and rendering behavior.
 Community package, not affiliated with Laravel.
@@ -73,7 +73,10 @@ Every ability is listed in [`parity.toml`](parity.toml), with the tests that cov
 
 ## Installation and configuration
 
-See the [guide](docs/index.md).
+MiniJinja helpers are enabled by default. Enable the optional `oxblade` feature for
+`qrcode(...)`, `qrcode_png(...)`, and `<x-qrcode />` in Blade templates.
+
+See the [guide](docs/index.md) and [Blade setup](docs/getting-started.md#render-inside-blade-views).
 
 ## Compatibility
 
@@ -85,7 +88,7 @@ See the [guide](docs/index.md).
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-29 tests · 83 PHP fixtures (counted by `kit readme`)
+36 tests · 83 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

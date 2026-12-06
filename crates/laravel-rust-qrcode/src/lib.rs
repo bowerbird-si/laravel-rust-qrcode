@@ -8,6 +8,9 @@
 //! # Ok::<(), laravel_rust_qrcode::Error>(())
 //! ```
 
+#![forbid(unsafe_code)]
+#![deny(missing_docs)]
+
 use std::{fmt, io, path::Path};
 
 use base64::{Engine as _, engine::general_purpose::STANDARD};
@@ -17,6 +20,9 @@ pub use laravel_rust_qrcode_core::{
     Color, EncodeError, Encoder, Encoding, EncodingError, ErrorCorrection, ErrorCorrectionParseError, Format,
     FormatParseError, Mode, QrCode, RenderError, RenderedCode, Renderer, payload,
 };
+
+#[cfg(feature = "oxblade")]
+pub mod blade;
 
 mod provider;
 pub use provider::{QrCodeFactory, QrCodeServiceProvider};
@@ -186,6 +192,18 @@ impl Generator {
             STANDARD.encode(image.as_bytes())
         ))
     }
+}
+
+#[cfg(any(feature = "minijinja", feature = "oxblade"))]
+fn template_generator(size: Option<u32>, margin: Option<u32>) -> Generator {
+    let mut generator = Generator::new().encoding(Encoding::Utf8);
+    if let Some(size) = size {
+        generator = generator.size(size);
+    }
+    if let Some(margin) = margin {
+        generator = generator.margin(margin);
+    }
+    generator
 }
 
 /// Wraps a rendered image in a Laravel response with its content type.

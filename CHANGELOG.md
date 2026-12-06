@@ -8,6 +8,8 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ### Added
 
+- Enable the optional `oxblade` feature for Blade's `qrcode` and `qrcode_png` helpers
+  and the `<x-qrcode />` component. Default features are unchanged.
 - Build EPC069-12 SEPA payment payloads and render payment QR codes at error correction level M.
   Enable the optional `sepa` feature to use typed IBANs and Belgian OGM/VCS references.
 

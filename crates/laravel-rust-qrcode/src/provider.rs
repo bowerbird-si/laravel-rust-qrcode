@@ -14,13 +14,24 @@ impl QrCodeFactory {
     }
 }
 
-/// Registers the generator factory and, with the `minijinja` feature, the template functions.
+/// Registers the generator factory and the enabled template extensions.
+///
+/// The `minijinja` feature adds the MiniJinja helpers. With `oxblade` enabled,
+/// the Blade helpers and component are installed when the app boots with
+/// `oxblade_laravel::BladeServiceProvider`.
 ///
 /// This is the Laravel for Rust equivalent of PHP's `QrCodeServiceProvider`.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct QrCodeServiceProvider;
 
 impl ServiceProvider for QrCodeServiceProvider {
+    #[cfg(feature = "oxblade")]
+    fn config(&self, config: &mut laravel::config::Config, _: &laravel::config::Env) {
+        oxblade_laravel::try_register_blade_extensions(config, |builder, _| {
+            Ok(crate::blade::register(builder))
+        });
+    }
+
     fn register(&self, application: &mut Registrar) {
         application.instance(QrCodeFactory);
 
@@ -38,16 +49,7 @@ impl ServiceProvider for QrCodeServiceProvider {
 pub fn add_template_functions(views: &mut laravel::view::ViewConfig) {
     use laravel::view::minijinja::{Error, ErrorKind, Value};
 
-    fn template_generator(size: Option<u32>, margin: Option<u32>) -> Generator {
-        let mut generator = Generator::new().encoding(crate::Encoding::Utf8);
-        if let Some(size) = size {
-            generator = generator.size(size);
-        }
-        if let Some(margin) = margin {
-            generator = generator.margin(margin);
-        }
-        generator
-    }
+    use crate::template_generator;
 
     fn generation_error(error: crate::Error) -> Error {
         Error::new(ErrorKind::InvalidOperation, error.to_string())

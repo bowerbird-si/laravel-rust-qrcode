@@ -1,6 +1,6 @@
 # Getting started
 
-Install `laravel-rust-qrcode` (or standalone `laravel-rust-qrcode-core`), render your first PNG or SVG QR code and register Laravel routes and MiniJinja template helpers.
+Install `laravel-rust-qrcode` (or standalone `laravel-rust-qrcode-core`), render your first PNG or SVG QR code and register Laravel routes and template helpers.
 
 ## Choose a crate and features
 
@@ -84,6 +84,62 @@ With the default `minijinja` feature enabled, `QrCodeServiceProvider` (or standa
 ```
 
 `qrcode(...)` emits safe generated SVG markup and `qrcode_png(...)` returns a `data:image/png;base64,...` URI. For email attachments, render PNG bytes in Rust and attach `code.into_bytes()` as `image/png`.
+
+## Render inside Blade views
+
+Enable the optional `oxblade` feature on the Laravel crate. Disable default features
+if your app does not use MiniJinja.
+
+```toml
+[dependencies]
+laravel-rust-qrcode = { version = "0.1", default-features = false, features = ["oxblade"] }
+oxblade-laravel = ">=0.3.4, <0.4"
+```
+
+Add both providers to your application. No manual extension registration is needed.
+
+```rust
+use laravel::Application;
+use laravel_rust_qrcode::QrCodeServiceProvider;
+use oxblade_laravel::{BladeEngine, BladeServiceProvider};
+
+let app = Application::configure()
+    .with_providers(|providers| {
+        providers.add(BladeServiceProvider::new(|_| BladeEngine::new()));
+        providers.add(QrCodeServiceProvider);
+    })
+    .create();
+```
+
+In a `.blade.html` view, use either helper or the component:
+
+```html
+<div>{{ qrcode(ticket_url, 174, 4) }}</div>
+<img src="{{ qrcode_png(ticket_url, 174, 4) }}" alt="Ticket QR code">
+<x-qrcode :data="ticket_url" size="174" margin="4" error-correction="M" foreground="#123456" background="#f0f1f2" />
+```
+
+The helpers take the same `(text, size?, margin?)` arguments as the MiniJinja helpers.
+They encode text as UTF-8. `qrcode` emits generated SVG and `qrcode_png` returns a
+PNG data URI.
+
+The component emits SVG and takes these props:
+
+| Prop | Accepted values | Default |
+| --- | --- | --- |
+| `data` or `value` | One nonempty UTF-8 string | Required |
+| `size` | Canvas edge from 1 to 4096 pixels | 100 |
+| `margin` | Quiet zone from 0 to 64 modules per side | 0 |
+| `error-correction` | `L`, `M`, `Q`, or `H`, case-insensitive | `L` |
+| `foreground` | Hex color in `#RRGGBB` form | `#000000` |
+| `background` | Hex color in `#RRGGBB` form | `#ffffff` |
+
+Invalid props or QR generation failures return Blade render errors. The component
+does not forward extra attributes to its SVG. Give the code a margin of at least
+4 modules for reliable scanning.
+
+For an Oxblade environment outside Laravel, call
+`laravel_rust_qrcode::blade::register(builder)` before building the environment.
 
 ## Next steps
 

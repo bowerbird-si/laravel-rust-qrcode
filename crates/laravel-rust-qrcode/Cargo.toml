@@ -17,6 +17,8 @@ authors.workspace = true
 [features]
 default = ["minijinja"]
 minijinja = ["laravel/minijinja"]
+## Enables Blade template helpers and the x-qrcode component.
+oxblade = ["dep:oxblade", "dep:oxblade-laravel", "dep:serde"]
 ## Enables typed IBAN and Belgian OGM/VCS integration for EPC069-12 payloads.
 sepa = ["laravel-rust-qrcode-core/sepa"]
 
@@ -24,6 +26,10 @@ sepa = ["laravel-rust-qrcode-core/sepa"]
 base64 = "0.22"
 laravel = { package = "laravel-rust", version = "0.2", default-features = false }
 laravel-rust-qrcode-core = { version = "0.1.0", path = "../laravel-rust-qrcode-core" }
+
+oxblade = { version = ">=0.3.4, <0.4", optional = true }
+oxblade-laravel = { version = ">=0.3.4, <0.4", optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["macros", "rt"] }

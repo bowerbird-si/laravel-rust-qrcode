@@ -1,6 +1,6 @@
 # laravel-rust-qrcode
 
-Generate SVG, PNG and EPS QR codes for Rust and Laravel for Rust routes, MiniJinja views and files.
+Generate SVG, PNG and EPS QR codes for Rust and Laravel for Rust routes, MiniJinja and Blade views, and files.
 
 Checked against 83 fixtures from [simplesoftwareio/simple-qrcode](https://github.com/SimpleSoftwareIO/simple-qrcode) 4.2.0, PNG rendering runs in pure Rust with no Imagick dependency. Use `laravel-rust-qrcode` in Laravel for Rust apps or depend directly on `laravel-rust-qrcode-core` when you need framework-free encoding, rendering and payload builders.
 
@@ -28,7 +28,7 @@ Checked against 83 fixtures from [simplesoftwareio/simple-qrcode](https://github
 | If you want to… | Read |
 | --- | --- |
 | Look up every encoder, renderer and payload error variant and fix common issues | [Troubleshooting](troubleshooting.md) |
-| Check what SEPA validation covers before printing payment details | [Payment data](security.md) |
+| Understand template output and what SEPA validation covers | [QR code output and payment data](security.md) |
 | See how encoding, matrices and renderers are checked against Simple QrCode 4.2.0 | [PHP parity](parity.md) |
 
 ## Migrating
