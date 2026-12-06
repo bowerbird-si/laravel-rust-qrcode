@@ -2012,7 +2012,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-qrcode"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64 0.22.1",
  "laravel-rust",
@@ -2027,7 +2027,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-qrcode-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64 0.22.1",
  "email_address",

@@ -4,7 +4,7 @@ Configure QR encodings, error correction levels, fixed version or mask selection
 
 All encoder and renderer types live in `laravel_rust_qrcode_core` and are reexported from `laravel_rust_qrcode`.
 
-> **Current scope (0.1.0):** SVG, PNG and EPS rendering with solid foreground and background colors are implemented. Module styles (dots/rounded), custom finder eyes, gradients and merged PNG logos are planned and not yet part of the 0.1.0 API.
+> **Current scope:** SVG, PNG and EPS rendering with solid foreground and background colors are implemented. Module styles (dots/rounded), custom finder eyes, gradients and merged PNG logos are planned.
 
 ## Configure `Generator`, `Encoder` and `Renderer`
 

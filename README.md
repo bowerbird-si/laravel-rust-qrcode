@@ -10,13 +10,13 @@ from a route, show it in a MiniJinja or Blade view, or write it to a file. PNG r
 PHP-generated fixtures verify encoded payloads, module matrices, and rendering behavior.
 Community package, not affiliated with Laravel.
 
-**Status:** alpha 0.1.0. Module styles, finder options, gradients, and logo merges are planned.
+**Status:** alpha 0.1.1. Module styles, finder options, gradients, and logo merges are planned.
 
 ## Quick start
 
 ```toml
 [dependencies]
-laravel-rust-qrcode = "0.1.0"
+laravel-rust-qrcode = "0.1.1"
 ```
 
 ```rust
