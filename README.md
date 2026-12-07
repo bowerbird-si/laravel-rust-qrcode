@@ -1,7 +1,7 @@
 # laravel-rust-qrcode
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-qrcode/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-qrcode/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-qrcode?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-qrcode) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-qrcode?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-qrcode) [![PHP parity: core](https://img.shields.io/badge/parity-core%20%C2%B7%2083%20fixtures-green?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/rust-secure-code/safety-dance/)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-qrcode/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-qrcode/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-qrcode?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-qrcode) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-qrcode?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-qrcode) [![PHP parity: core](https://img.shields.io/badge/parity-core%20%C2%B7%2083%20fixtures-green?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](crates/laravel-rust-qrcode/src/lib.rs)
 <!-- /kit:badges -->
 
 Rust port of `simplesoftwareio/simple-qrcode` for SVG, PNG and EPS in Laravel for Rust. Serve an image
@@ -81,10 +81,10 @@ See the [guide](docs/index.md) and [Blade setup](docs/getting-started.md#render-
 ## Compatibility
 
 <!-- kit:compatibility -->
-| Crate | Framework | MSRV |
-| --- | --- | --- |
-| `laravel-rust-qrcode` | `laravel-rust` 0.2 | 1.99 |
-| `laravel-rust-qrcode-core` | none | 1.99 |
+| Crate | Framework | Lowest supported | Latest tested | MSRV |
+| --- | --- | --- | --- | --- |
+| `laravel-rust-qrcode` | `laravel-rust` 0.2 | 0.2.0 | 0.2.0 | 1.99 |
+| `laravel-rust-qrcode-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
