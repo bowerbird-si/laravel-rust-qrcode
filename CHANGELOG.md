@@ -6,6 +6,40 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-11
+
+### Changed
+
+- **Breaking:** the Laravel integration requires `laravel-rust` 0.3 instead of 0.2.
+  The optional Blade integration requires `oxblade` and `oxblade-laravel` 0.6 instead of 0.3.
+
+- **Breaking:** the `sepa` feature now uses `laravel-rust-iban-core` 0.2 and
+  `laravel-rust-ogm` 0.2 for typed payment references.
+
+### Migration from 0.1
+
+Before:
+
+```toml
+laravel-rust = { version = "0.2", default-features = false }
+laravel-rust-qrcode = { version = "0.1", features = ["oxblade"] }
+oxblade-laravel = ">=0.3.4, <0.4"
+```
+
+After:
+
+```toml
+laravel-rust = { version = "0.3", default-features = false }
+laravel-rust-qrcode = { version = "0.2", features = ["oxblade"] }
+oxblade-laravel = "0.6"
+```
+
+If you do not use Blade, leave out the `oxblade` feature and `oxblade-laravel`
+dependency. Update any direct `oxblade` dependency to `0.6` as well.
+
+If you use the core crate directly, update it to `0.2` too. With `sepa` enabled, update
+any direct IBAN core and OGM dependencies from `0.1` to `0.2` to match the re-exported types.
+
 ## [0.1.1] - 2026-12-06
 
 ### Added

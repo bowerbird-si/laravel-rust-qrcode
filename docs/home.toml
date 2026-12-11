@@ -1,6 +1,10 @@
 tagline = "QR codes for routes, templates, and files."
 lead = "Serve a QR image from a Laravel route, render it in a MiniJinja or oxblade view, or use the standalone Rust core. The encoder and renderers are checked against fixtures produced by Simple QrCode 4.2.0."
-install = "cargo add laravel-rust-qrcode"
+install = "cargo add laravel-rust-qrcode@0.2"
+
+[[feature]]
+title = "Compatibility"
+text = "The adapter requires Laravel for Rust 0.3. The optional Blade integration uses Oxblade 0.6."
 
 [[feature]]
 title = "SVG, PNG, and EPS"
