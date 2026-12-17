@@ -16,7 +16,7 @@ Community package, not affiliated with Laravel.
 
 ```toml
 [dependencies]
-laravel-rust-qrcode = "0.2.0"
+laravel-rust-qrcode = "0.3.0"
 ```
 
 ```rust
@@ -83,7 +83,7 @@ See the [guide](docs/index.md) and [Blade setup](docs/getting-started.md#render-
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-qrcode` | `laravel-rust` 0.3 | 0.3.0 | 0.3.0 | 1.99 |
+| `laravel-rust-qrcode` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
 | `laravel-rust-qrcode-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 

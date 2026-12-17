@@ -4,7 +4,7 @@ install = "cargo add laravel-rust-qrcode@0.2"
 
 [[feature]]
 title = "Compatibility"
-text = "The adapter requires Laravel for Rust 0.3. The optional Blade integration uses Oxblade 0.6."
+text = "The adapter requires Laravel for Rust 0.4. The optional Blade integration uses Oxblade 0.6."
 
 [[feature]]
 title = "SVG, PNG, and EPS"
