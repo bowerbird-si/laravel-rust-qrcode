@@ -16,7 +16,7 @@ Community package, not affiliated with Laravel.
 
 ```toml
 [dependencies]
-laravel-rust-qrcode = "0.4.0"
+laravel-rust-qrcode = "0.5.0"
 ```
 
 ```rust
@@ -73,7 +73,7 @@ Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/larav
 
 ## Installation and configuration
 
-MiniJinja helpers are enabled by default. With Oxblade 0.8, enable the optional `oxblade` feature for
+MiniJinja helpers are enabled by default. With Oxblade 0.9, enable the optional `oxblade` feature for
 `qrcode(...)`, `qrcode_png(...)`, and `<x-qrcode />` in Blade templates.
 
 See the [guide](docs/index.md) and [Blade setup](docs/getting-started.md#render-inside-blade-views).
@@ -83,7 +83,7 @@ See the [guide](docs/index.md) and [Blade setup](docs/getting-started.md#render-
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-qrcode` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
+| `laravel-rust-qrcode` | `laravel-rust` 0.7 | 0.7.0 | 0.7.0 | 1.99 |
 | `laravel-rust-qrcode-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
